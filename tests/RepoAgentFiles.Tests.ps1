@@ -540,7 +540,8 @@ Describe 'Agent files: not read' {
 Describe 'Agent files: honest files stay quiet' {
     BeforeEach { Initialize-TestState }
 
-    It "HaltLaunch's own CLAUDE.md copied into a repo gives no Amber and no Red" {
+    # CLAUDE.md is not part of the repository (.gitignore), so this runs only where the file exists.
+    It "HaltLaunch's own CLAUDE.md copied into a repo gives no Amber and no Red" -Skip:(-not (Test-Path -LiteralPath (Join-Path $PSScriptRoot '..\CLAUDE.md') -PathType Leaf)) {
         $own = Join-Path $PSScriptRoot '..\CLAUDE.md'
         $root = Initialize-TestRepo 'own' @{}
         Copy-Item -LiteralPath $own -Destination (Join-Path $root 'CLAUDE.md')

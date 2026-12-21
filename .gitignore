@@ -10,3 +10,6 @@ HaltLaunch/Data/accepted-findings.json
 
 # Each person's own words to keep out of the project (see tests\NoPersonalDetails.Tests.ps1).
 .private-words
+
+# The owner's rules for Claude Code stay on the owner's PC and are not part of the repository.
+CLAUDE.md
