@@ -1,0 +1,54 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HaltLaunch" Width="1180" Height="780" MinWidth="1000" MinHeight="680"
+        WindowStartupLocation="CenterScreen" FontFamily="Segoe UI"
+        Background="{StaticResource PageBackground}">
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- Left: navigation -->
+        <DockPanel Grid.Column="0" Background="{StaticResource NavBackground}">
+            <StackPanel DockPanel.Dock="Top" Margin="20,22,20,18">
+                <TextBlock Text="HaltLaunch" FontSize="21" FontWeight="SemiBold" Foreground="{StaticResource NavText}"/>
+                <TextBlock Text="Check before you run it" FontSize="12" Foreground="{StaticResource NavMuted}" Margin="0,2,0,0"/>
+            </StackPanel>
+            <StackPanel DockPanel.Dock="Bottom" Margin="20,10,20,20">
+                <TextBlock Text="Run on" FontSize="12" Foreground="{StaticResource NavMuted}" Margin="0,0,0,4"/>
+                <ComboBox x:Name="RunOnCombo" AutomationProperties.Name="Run on which machine"/>
+            </StackPanel>
+            <ListBox x:Name="NavList" Background="Transparent" BorderThickness="0"
+                     ItemContainerStyle="{StaticResource NavItem}" DisplayMemberPath="Title"
+                     AutomationProperties.Name="Screens" ScrollViewer.HorizontalScrollBarVisibility="Disabled"/>
+        </DockPanel>
+
+        <!-- Right: the screen, then the status line and the log -->
+        <Grid Grid.Column="1">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <ScrollViewer Grid.Row="0" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Focusable="False">
+                <ContentControl x:Name="ContentHost" Margin="28,24,28,16" Focusable="False"/>
+            </ScrollViewer>
+
+            <Border Grid.Row="1" Background="{StaticResource CardBackground}" BorderBrush="{StaticResource CardBorder}" BorderThickness="0,1,0,0">
+                <StackPanel>
+                    <DockPanel Margin="28,8,28,8">
+                        <Button x:Name="StopButton" DockPanel.Dock="Right" Content="Stop" Style="{StaticResource PlainButton}" IsEnabled="False"
+                                AutomationProperties.Name="Stop the running task"/>
+                        <TextBlock x:Name="StatusText" Text="Ready." Style="{StaticResource Body}" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" TextWrapping="NoWrap"/>
+                    </DockPanel>
+                    <Expander Header="What the task is printing" Margin="24,0,28,8" FontSize="12.5" Foreground="{StaticResource TextMuted}">
+                        <TextBox x:Name="LogBox" Height="130" IsReadOnly="True" FontFamily="Consolas" FontSize="12"
+                                 VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Auto" TextWrapping="NoWrap"
+                                 VerticalContentAlignment="Top" AutomationProperties.Name="Task output"/>
+                    </Expander>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

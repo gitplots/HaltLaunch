@@ -1,0 +1,22 @@
+{
+  "vscodePublishers": [
+    "ms-python", "ms-vscode", "ms-toolsai", "ms-dotnettools", "ms-azuretools", "ms-vscode-remote",
+    "ms-vsliveshare", "ms-playwright", "ms-edgedevtools", "ms-ceintl", "ms-kubernetes-tools",
+    "vscode", "microsoft", "github", "anthropic", "redhat", "golang", "rust-lang", "docker",
+    "hashicorp", "dbaeumer", "esbenp", "eamodio", "editorconfig", "astral-sh", "charliermarsh",
+    "vue", "svelte", "prisma", "tamasfe", "yzhang", "davidanson", "streetsidesoftware", "oracle",
+    "google", "dart-code", "julialang", "llvm-vs-code-extensions", "vscjava", "mechatroner"
+  ],
+  "mcpNpmScopes": [
+    "@modelcontextprotocol", "@anthropic-ai", "@playwright", "@microsoft", "@github", "@upstash",
+    "@cloudflare", "@stripe", "@sentry", "@notionhq", "@supabase", "@aikidosec"
+  ],
+  "mcpHosts": [
+    "anthropic.com", "claude.ai", "claude.com", "github.com", "githubcopilot.com", "microsoft.com",
+    "atlassian.com", "notion.com", "linear.app", "sentry.dev", "stripe.com", "cloudflare.com",
+    "huggingface.co", "google.com", "googleapis.com"
+  ],
+  "pluginRepos": [
+    "anthropics/claude-plugins-official", "anthropics/claude-code", "anthropics/skills"
+  ]
+}

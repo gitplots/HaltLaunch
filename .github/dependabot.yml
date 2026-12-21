@@ -1,0 +1,27 @@
+# Checks once a week for newer versions of the GitHub actions in .github/workflows and of the
+# Linux test image in tools/linux-test/Dockerfile, and opens one pull request for each group.
+# Security fixes come sooner, through Dependabot security updates in the repository settings.
+# A version must be 7 days old before it is proposed (cooldown), so a bad release has time to be
+# found and withdrawn first.
+# npm is left out on purpose: the only package.json files are test fixtures, one of them a
+# deliberately malicious sample (tests/fixtures/evil-npm), and must never be "updated".
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ["*"]
+  - package-ecosystem: docker
+    directory: /tools/linux-test
+    schedule:
+      interval: weekly
+    cooldown:
+      default-days: 7
+    groups:
+      docker:
+        patterns: ["*"]

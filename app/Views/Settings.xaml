@@ -1,0 +1,61 @@
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <TextBlock Text="Settings" Style="{StaticResource PageTitle}"/>
+    <TextBlock Style="{StaticResource PageIntro}"
+               Text="Your settings, your secrets, and the admin steps you run yourself. Which programs and add-ons are set up is on the Set up screen. A change that makes a check weaker says what it gives up and asks first; a value that is not allowed is never saved."/>
+
+    <Border Style="{StaticResource Card}">
+        <StackPanel>
+            <DockPanel>
+                <Button x:Name="RefreshButton" DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource PlainButton}"/>
+                <TextBlock Text="Secrets" Style="{StaticResource CardTitle}"/>
+            </DockPanel>
+            <TextBlock Style="{StaticResource Muted}" Margin="0,3,0,0"
+                       Text="Stored encrypted for your Windows account only. The app shows whether each one is stored; it never reads or shows a value."/>
+            <StackPanel x:Name="SecretsPanel" Margin="0,8,0,0"/>
+            <Button x:Name="SecretsButton" Content="Set or change secrets..." Style="{StaticResource PlainButton}" HorizontalAlignment="Left" Margin="0,10,0,0"/>
+            <TextBlock Style="{StaticResource Muted}" Margin="0,6,0,0"
+                       Text="Opens a normal PowerShell window that runs setup\Set-HaltLaunchSecrets.ps1. You type each secret there; the typing is hidden."/>
+        </StackPanel>
+    </Border>
+
+    <Border Style="{StaticResource Card}">
+        <StackPanel>
+            <TextBlock Text="Settings" Style="{StaticResource CardTitle}"/>
+            <TextBlock Style="{StaticResource Muted}" Margin="0,3,0,0"
+                       Text="Only what you change is kept (in settings.json); everything else uses its default. This is the same as the script Set-HaltLaunchSettings.ps1 in the setup folder."/>
+            <StackPanel x:Name="SettingsPanel" Margin="0,4,0,0"/>
+        </StackPanel>
+    </Border>
+
+    <Border Style="{StaticResource Card}">
+        <StackPanel>
+            <DockPanel>
+                <Button x:Name="UpdateCheckButton" DockPanel.Dock="Right" Content="Check now" Style="{StaticResource PlainButton}"
+                        AutomationProperties.Name="Check now for a newer HaltLaunch"/>
+                <TextBlock Text="Updates" Style="{StaticResource CardTitle}"/>
+            </DockPanel>
+            <TextBlock Style="{StaticResource Muted}" Margin="0,3,0,0" TextWrapping="Wrap"
+                       Text="Asks GitHub whether a newer HaltLaunch has been released. Nothing is downloaded or installed: you get the new ZIP yourself. The app also asks once a day when it starts; the UpdateCheck setting above switches that off."/>
+            <TextBlock x:Name="UpdateStatusText" Style="{StaticResource Body}" TextWrapping="Wrap" Margin="0,8,0,0"/>
+            <Button x:Name="UpdatePageButton" Content="Open the release page" Style="{StaticResource PlainButton}" HorizontalAlignment="Left"
+                    Margin="0,8,0,0" Visibility="Collapsed"/>
+        </StackPanel>
+    </Border>
+
+    <Border Style="{StaticResource Card}">
+        <StackPanel>
+            <TextBlock Text="Sandbox mode and overrides" Style="{StaticResource CardTitle}"/>
+            <TextBlock x:Name="SandboxText" Style="{StaticResource Body}" TextWrapping="Wrap" Margin="0,6,0,0"/>
+            <TextBlock Text="Overrides in force" Style="{StaticResource FieldLabel}" Margin="0,12,0,4"/>
+            <StackPanel x:Name="OverridesPanel"/>
+            <TextBlock Style="{StaticResource Muted}" Margin="0,4,0,0"
+                       Text="An override is made from a STOP result, with the Override at my own risk button. Removing one only makes HaltLaunch stricter, so it asks nothing."/>
+        </StackPanel>
+    </Border>
+
+    <StackPanel x:Name="CardsPanel"/>
+
+    <TextBlock Text="Admin steps (you run these yourself)" Style="{StaticResource CardTitle}" Margin="0,14,0,8"/>
+    <StackPanel x:Name="AdminPanel"/>
+</StackPanel>

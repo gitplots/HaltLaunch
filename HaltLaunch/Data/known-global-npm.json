@@ -1,0 +1,6 @@
+[
+  "npm",
+  "corepack",
+  "@aikidosec/safe-chain",
+  "@anthropic-ai/claude-code"
+]

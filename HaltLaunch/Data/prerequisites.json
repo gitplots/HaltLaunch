@@ -1,0 +1,87 @@
+{
+  "safeChain": {
+    "package": "@aikidosec/safe-chain",
+    "version": "1.5.31",
+    "source": "npm (registry.npmjs.org)"
+  },
+  "osvScanner": {
+    "wingetId": "Google.OSVScanner",
+    "version": "2.7.1",
+    "source": "winget (github.com/google/osv-scanner release)",
+    "release": {
+      "source": "github.com/google/osv-scanner release",
+      "url": "https://github.com/google/osv-scanner/releases/download/v{version}/{file}",
+      "sha256": {
+        "osv-scanner_linux_amd64": "fb7dab19a8bd9bbe5c3189f09d4b7ee1820c9553a23bac202648a56efd2f6ee8",
+        "osv-scanner_linux_arm64": "983d22fbad9724514e3fcc6acc83b5fa64c5ffa6b0d9f510028f22c1b223ff81",
+        "osv-scanner_darwin_amd64": "b8420d5485ba792626315f1bf9a5a2046e971d38eea75bf9090c38852dbc3b1b",
+        "osv-scanner_darwin_arm64": "b22c02877a811c8f78956e8643efa554932b7378f590d13f8e97d4e9448a29f3"
+      }
+    }
+  },
+  "clamAv": {
+    "wingetId": "Cisco.ClamAV",
+    "version": "1.5.5",
+    "oldestSupported": "1.4",
+    "source": "winget (github.com/Cisco-Talos/clamav release)"
+  },
+  "yaraX": {
+    "version": "1.25.0",
+    "source": "github.com/VirusTotal/yara-x release",
+    "release": {
+      "source": "github.com/VirusTotal/yara-x release",
+      "url": "https://github.com/VirusTotal/yara-x/releases/download/v{version}/{file}",
+      "files": {
+        "Windows-amd64": { "file": "yara-x-v1.25.0-x86_64-pc-windows-msvc.zip", "mb": 9, "sha256": "9798c3bcb81652df005f00b9b72e92732c998e925a2973dbd2558ad6f5ccc0ea" },
+        "Windows-arm64": { "file": "yara-x-v1.25.0-aarch64-pc-windows-msvc.zip", "mb": 8, "sha256": "63f477a6e462ef96a32950adf1beb6ca428eb261e458318ac067fc61191e997c" },
+        "Linux-amd64": { "file": "yara-x-v1.25.0-x86_64-unknown-linux-gnu.tar.gz", "mb": 10, "sha256": "d41f47bf8f22fd68c70ca4d72c1d26276a81b247b23afb48acc19944ac2a3cd8" },
+        "Linux-arm64": { "file": "yara-x-v1.25.0-aarch64-unknown-linux-gnu.tar.gz", "mb": 9, "sha256": "06d73202cfccaa842c883083988812fe1e484241f563f41a2c0bfcd2d33a51c4" },
+        "MacOS-amd64": { "file": "yara-x-v1.25.0-x86_64-apple-darwin.tar.gz", "mb": 10, "sha256": "a18674b2412a332a86fd3821a63a99f067d84ecb73d39a4d7965d9b6d86d8b08" },
+        "MacOS-arm64": { "file": "yara-x-v1.25.0-aarch64-apple-darwin.tar.gz", "mb": 9, "sha256": "67d44ab94d746a1f493315764a60b1c17f5aeb2bd0bc2ad7848545a572a3f099" }
+      }
+    },
+    "rules": {
+      "version": "20261213",
+      "source": "github.com/YARAHQ/yara-forge release",
+      "repository": "YARAHQ/yara-forge",
+      "file": "yara-forge-rules-core.zip",
+      "url": "https://github.com/YARAHQ/yara-forge/releases/download/{version}/{file}",
+      "mb": 2,
+      "sha256": "798f55f48546b5ee37d05b5b848ac875260d4aabb245b4b1f02976df52f337a2"
+    }
+  },
+  "capa": {
+    "version": "10.0.0",
+    "source": "github.com/mandiant/capa release",
+    "release": {
+      "source": "github.com/mandiant/capa release",
+      "url": "https://github.com/mandiant/capa/releases/download/v{version}/{file}",
+      "files": {
+        "Windows-amd64": { "file": "capa-v10.0.0-windows.zip", "mb": 35, "sha256": "8712991044321dbb2a5b0d60f7a5327a50c9c30a295e7ddb5c1088cb17fb59df" },
+        "Linux-amd64": { "file": "capa-v10.0.0-linux.zip", "mb": 46, "sha256": "96cb5115f495024a478b0e9f9f77f9027058155589235fbd4c50e7382055fcca" },
+        "Linux-arm64": { "file": "capa-v10.0.0-linux-arm64.zip", "mb": 44, "sha256": "1da5512f75220c79e2f9f59609673af7329828f91b1d020ada60b859221d9793" },
+        "MacOS-amd64": { "file": "capa-v10.0.0-macos.zip", "mb": 36, "sha256": "566617317a46a7c7c215a2004d55cf0175a0a9ec31419dfeb6a0b4c2aff8b5da" },
+        "MacOS-arm64": { "file": "capa-v10.0.0-macos-arm64.zip", "mb": 35, "sha256": "04a827aef9517da045403da6927721c6489263a4a7e3846cc7da05f745062b73" }
+      }
+    }
+  },
+  "grype": {
+    "version": "0.124.0",
+    "source": "github.com/anchore/grype release",
+    "release": {
+      "source": "github.com/anchore/grype release",
+      "url": "https://github.com/anchore/grype/releases/download/v{version}/{file}",
+      "files": {
+        "Windows-amd64": { "file": "grype_0.124.0_windows_amd64.zip", "mb": 31, "sha256": "e9d699622f579ee1b0d59b2bac2a1acdde839a47f7fe38226310c694c278bcbb" },
+        "Linux-amd64": { "file": "grype_0.124.0_linux_amd64.tar.gz", "mb": 32, "sha256": "eac3d7bfde660dcf286c32da3e470e1dd957fe5fe31bf4b32967587b35fb28fe" },
+        "Linux-arm64": { "file": "grype_0.124.0_linux_arm64.tar.gz", "mb": 29, "sha256": "aa47fcf12b17facbb55c7d620ce2eb819e2bc4a2fd3f1b5a67c416532cb5f145" },
+        "MacOS-amd64": { "file": "grype_0.124.0_darwin_amd64.tar.gz", "mb": 32, "sha256": "99d9e657523dd7299c7ec382ce1ee42749bbd8a1dce9f04dc4fcd4d35b83422e" },
+        "MacOS-arm64": { "file": "grype_0.124.0_darwin_arm64.tar.gz", "mb": 29, "sha256": "0b7a3ebc5060c8b5d45c3f888c8d51c7d07b722326618c4bd3b1cfcffc5ed2e8" }
+      }
+    }
+  },
+  "pythonTools": [
+    { "name": "modelscan", "version": "0.8.8", "source": "pip (pypi.org)" },
+    { "name": "pip-audit", "version": "2.10.1", "source": "pip (pypi.org)" }
+  ]
+}

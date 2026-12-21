@@ -1,0 +1,6 @@
+{
+  "name": "haltlaunch-test-fixture",
+  "version": "0.0.1",
+  "description": "Harmless test fixture: scan-repo must flag this postinstall script. It only prints text.",
+  "scripts": { "postinstall": "echo HALTLAUNCH-TEST-POSTINSTALL" }
+}

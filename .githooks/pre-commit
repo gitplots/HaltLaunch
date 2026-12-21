@@ -1,0 +1,19 @@
+#!/bin/sh
+# Local checks before each commit, kept fast. Turned on once per copy of the repository with:
+#   git config core.hooksPath .githooks
+# Skip them once, in an emergency: git commit --no-verify
+set -e
+
+# 1. No secrets in what is about to be committed.
+if ! command -v gitleaks >/dev/null 2>&1; then
+  echo "pre-commit: gitleaks is not installed. Install it (Windows: winget install Gitleaks.Gitleaks)," >&2
+  echo "or skip the local checks once with: git commit --no-verify" >&2
+  exit 1
+fi
+gitleaks protect --staged --redact --no-banner
+
+# 2. PSScriptAnalyzer on the PowerShell files being committed (the same rules as tools/Invoke-Checks.ps1).
+if git diff --cached --name-only --diff-filter=ACMR -- '*.ps1' '*.psm1' '*.psd1' | grep -q .; then
+  if command -v pwsh >/dev/null 2>&1; then ps=pwsh; else ps=powershell.exe; fi
+  "$ps" -NoProfile -NonInteractive -File tools/hooks/Invoke-StagedLint.ps1
+fi

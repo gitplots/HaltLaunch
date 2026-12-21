@@ -1,0 +1,54 @@
+{
+  "note": "The abilities capa can find in a program that HaltLaunch shows as a caution (amber). Everything else capa reports is information only. Each entry names the capa rules it stands for, by the rule's name in lower case with every run of other characters turned into one hyphen (the way the capa-rules project names its files). Checked against the rule list of capa-rules v10.0.0. To change what counts as a caution, change this file; no code needs to change.",
+  "abilities": [
+    {
+      "id": "inject-code",
+      "plain": "puts its own code into another running program",
+      "rules": [
+        "inject-apc", "inject-dll", "inject-pe", "inject-thread", "hijack-thread-execution",
+        "inject-shellcode-using-a-file-mapping-object", "inject-shellcode-using-extra-window-memory",
+        "inject-shellcode-using-thread-pool-work-insertion-with-tp_io", "inject-shellcode-using-thread-pool-work-insertion-with-tp_timer",
+        "inject-shellcode-using-thread-pool-work-insertion-with-tp_work", "inject-shellcode-using-window-subclass-procedure",
+        "process-ghostly-hollowing", "use-process-doppelg-nging", "use-process-doppelganging", "use-process-replacement"
+      ]
+    },
+    {
+      "id": "record-keystrokes",
+      "plain": "records what is typed on the keyboard",
+      "rules": [ "log-keystrokes", "log-keystrokes-via-application-hook", "log-keystrokes-via-direct-input", "log-keystrokes-via-polling" ]
+    },
+    {
+      "id": "read-stored-passwords",
+      "plain": "reads stored passwords or the sign-in data of other programs",
+      "rules": [
+        "gather-chrome-based-browser-login-information", "gather-firefox-profile-information", "get-chrome-cookiemonster",
+        "steal-keepass-passwords-using-keefarce", "acquire-credentials-from-windows-credential-manager"
+      ]
+    },
+    {
+      "id": "tamper-with-security-tools",
+      "plain": "switches off or tampers with security tools",
+      "rules": [
+        "patch-antimalware-scan-interface-function", "patch-bitdefender-hooking-dll-function", "patch-event-tracing-for-windows-function",
+        "overwrite-dll-text-section-to-remove-hooks", "crash-the-windows-event-logging-service", "disable-powershell-transcription",
+        "unload-sysmon", "disable-code-signing", "disable-driver-code-integrity",
+        "disable-windows-defender-features-via-registry-on-windows", "disable-firewall-features-via-registry-on-windows",
+        "disable-device-guard-features-via-registry-on-windows"
+      ]
+    },
+    {
+      "id": "delete-backups",
+      "plain": "deletes backups or restore points",
+      "rules": [
+        "delete-volume-shadow-copies", "delete-windows-backup-catalog", "resize-volume-shadow-copy-storage",
+        "disable-system-restore-features-via-registry-on-windows", "disable-automatic-windows-recovery-features"
+      ]
+    },
+    {
+      "id": "encrypt-files-in-bulk",
+      "plain": "encrypts files in bulk",
+      "rules": [],
+      "why": "capa has no rule for this at the pinned version. Its rules for encryption find the use of an encryption method, which most ordinary programs have, so none of them is listed here."
+    }
+  ]
+}

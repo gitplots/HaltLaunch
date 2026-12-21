@@ -1,0 +1,733 @@
+{
+    "results":  [
+                    {
+                        "source":  {
+                                       "path":  "C:/repo/package-lock.json",
+                                       "type":  "lockfile"
+                                   },
+                        "packages":  [
+                                         {
+                                             "package":  {
+                                                             "name":  "lodash",
+                                                             "version":  "4.17.15",
+                                                             "ecosystem":  "npm",
+                                                             "purl":  "pkg:npm/lodash@4.17.15?source=PUBLIC_REGISTRY"
+                                                         },
+                                             "vulnerabilities":  [
+                                                                     {
+                                                                         "id":  "GHSA-29mw-wpgm-hmr9",
+                                                                         "summary":  "Regular Expression Denial of Service (ReDoS) in lodash",
+                                                                         "aliases":  [
+                                                                                         "CVE-2020-28500"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-35jh-r3h4-6jhm",
+                                                                         "summary":  "Command Injection in lodash",
+                                                                         "aliases":  [
+                                                                                         "CVE-2021-23337"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-p6mc-m468-83gw",
+                                                                         "summary":  "Prototype Pollution in lodash",
+                                                                         "aliases":  [
+                                                                                         "CVE-2020-8203"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-r5fr-rjxr-66jc",
+                                                                         "summary":  "lodash vulnerable to Code Injection via `_.template` imports key names",
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-4800"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-xxjr-mmjv-4gpg",
+                                                                         "summary":  "Lodash has Prototype Pollution Vulnerability in `_.unset`, `_.omit`, and `_.pullAt` functions",
+                                                                         "aliases":  [
+                                                                                         "CVE-2025-13465"
+                                                                                     ]
+                                                                     }
+                                                                 ],
+                                             "groups":  [
+                                                            {
+                                                                "ids":  [
+                                                                            "GHSA-29mw-wpgm-hmr9"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2020-28500",
+                                                                                "GHSA-29mw-wpgm-hmr9"
+                                                                            ],
+                                                                "max_severity":  "5.3"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "GHSA-35jh-r3h4-6jhm"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2021-23337",
+                                                                                "GHSA-35jh-r3h4-6jhm"
+                                                                            ],
+                                                                "max_severity":  "7.2"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "GHSA-p6mc-m468-83gw"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2020-8203",
+                                                                                "GHSA-p6mc-m468-83gw"
+                                                                            ],
+                                                                "max_severity":  "7.4"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "GHSA-r5fr-rjxr-66jc"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2026-4800",
+                                                                                "GHSA-r5fr-rjxr-66jc"
+                                                                            ],
+                                                                "max_severity":  "8.1"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "GHSA-xxjr-mmjv-4gpg"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2025-13465",
+                                                                                "GHSA-xxjr-mmjv-4gpg"
+                                                                            ],
+                                                                "max_severity":  "6.9"
+                                                            }
+                                                        ]
+                                         }
+                                     ]
+                    },
+                    {
+                        "source":  {
+                                       "path":  "C:/repo/requirements.txt",
+                                       "type":  "lockfile"
+                                   },
+                        "packages":  [
+                                         {
+                                             "package":  {
+                                                             "name":  "requests",
+                                                             "version":  "2.19.0",
+                                                             "ecosystem":  "PyPI",
+                                                             "purl":  "pkg:pypi/requests@2.19.0"
+                                                         },
+                                             "vulnerabilities":  [
+                                                                     {
+                                                                         "id":  "PYSEC-2018-28",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2018-18074",
+                                                                                         "GHSA-x84v-xcm2-53pg"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2023-74",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2023-32681",
+                                                                                         "GHSA-j8r2-6x86-q33q"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2026-1872",
+                                                                         "summary":  "Requests vulnerable to .netrc credentials leak via malicious URLs",
+                                                                         "aliases":  [
+                                                                                         "CVE-2024-47081",
+                                                                                         "GHSA-9hjg-9r4m-mvj7"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2026-1873",
+                                                                         "summary":  "Requests `Session` object does not verify requests after making first request with verify=False",
+                                                                         "aliases":  [
+                                                                                         "CVE-2024-35195",
+                                                                                         "GHSA-9wx4-h78v-vm56"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2026-2275",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-25645",
+                                                                                         "GHSA-gc5v-m9x4-r6x2"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-9hjg-9r4m-mvj7",
+                                                                         "summary":  "Requests vulnerable to .netrc credentials leak via malicious URLs",
+                                                                         "aliases":  [
+                                                                                         "CVE-2024-47081",
+                                                                                         "PYSEC-2026-1872"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-9wx4-h78v-vm56",
+                                                                         "summary":  "Requests `Session` object does not verify requests after making first request with verify=False",
+                                                                         "aliases":  [
+                                                                                         "CVE-2024-35195",
+                                                                                         "PYSEC-2026-1873"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-gc5v-m9x4-r6x2",
+                                                                         "summary":  "Requests has Insecure Temp File Reuse in its extract_zipped_paths() utility function",
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-25645",
+                                                                                         "PYSEC-2026-2275"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-j8r2-6x86-q33q",
+                                                                         "summary":  "Unintended leak of Proxy-Authorization header in requests",
+                                                                         "aliases":  [
+                                                                                         "CVE-2023-32681",
+                                                                                         "PYSEC-2023-74"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-x84v-xcm2-53pg",
+                                                                         "summary":  "Insufficiently Protected Credentials in Requests",
+                                                                         "aliases":  [
+                                                                                         "CVE-2018-18074",
+                                                                                         "PYSEC-2018-28"
+                                                                                     ]
+                                                                     }
+                                                                 ],
+                                             "groups":  [
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2018-28",
+                                                                            "GHSA-x84v-xcm2-53pg"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2018-18074",
+                                                                                "GHSA-x84v-xcm2-53pg",
+                                                                                "PYSEC-2018-28"
+                                                                            ],
+                                                                "max_severity":  "7.5"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2023-74",
+                                                                            "GHSA-j8r2-6x86-q33q"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2023-32681",
+                                                                                "GHSA-j8r2-6x86-q33q",
+                                                                                "PYSEC-2023-74"
+                                                                            ],
+                                                                "max_severity":  "6.1"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2026-1872",
+                                                                            "GHSA-9hjg-9r4m-mvj7"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2024-47081",
+                                                                                "GHSA-9hjg-9r4m-mvj7",
+                                                                                "PYSEC-2026-1872"
+                                                                            ],
+                                                                "max_severity":  "5.3"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2026-1873",
+                                                                            "GHSA-9wx4-h78v-vm56"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2024-35195",
+                                                                                "GHSA-9wx4-h78v-vm56",
+                                                                                "PYSEC-2026-1873"
+                                                                            ],
+                                                                "max_severity":  "5.6"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2026-2275",
+                                                                            "GHSA-gc5v-m9x4-r6x2"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2026-25645",
+                                                                                "GHSA-gc5v-m9x4-r6x2",
+                                                                                "PYSEC-2026-2275"
+                                                                            ],
+                                                                "max_severity":  "5.5"
+                                                            }
+                                                        ]
+                                         }
+                                     ]
+                    },
+                    {
+                        "source":  {
+                                       "path":  "C:/repo/requirements.txt",
+                                       "type":  "unknown"
+                                   },
+                        "packages":  [
+                                         {
+                                             "package":  {
+                                                             "name":  "certifi",
+                                                             "version":  "2026.7.22",
+                                                             "ecosystem":  "PyPI",
+                                                             "purl":  "pkg:pypi/certifi@2026.7.22"
+                                                         },
+                                             "vulnerabilities":  [
+                                                                     {
+                                                                         "id":  "PYSEC-2026-4320",
+                                                                         "summary":  "certifi bundles emSign root CAs with compromised intermediate CA keys",
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-144304",
+                                                                                         "GHSA-6q48-6c7w-9gw2"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-6q48-6c7w-9gw2",
+                                                                         "summary":  "certifi bundles emSign root CAs with compromised intermediate CA keys",
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-144304",
+                                                                                         "PYSEC-2026-4320"
+                                                                                     ]
+                                                                     }
+                                                                 ],
+                                             "groups":  [
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2026-4320",
+                                                                            "GHSA-6q48-6c7w-9gw2"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2026-144304",
+                                                                                "GHSA-6q48-6c7w-9gw2",
+                                                                                "PYSEC-2026-4320"
+                                                                            ],
+                                                                "max_severity":  "9.1"
+                                                            }
+                                                        ]
+                                         },
+                                         {
+                                             "package":  {
+                                                             "name":  "idna",
+                                                             "version":  "2.7.0",
+                                                             "ecosystem":  "PyPI",
+                                                             "purl":  "pkg:pypi/idna@2.7.0"
+                                                         },
+                                             "vulnerabilities":  [
+                                                                     {
+                                                                         "id":  "PYSEC-2024-60",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2024-3651",
+                                                                                         "GHSA-jjg7-2v4v-x38h"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2026-215",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-45409",
+                                                                                         "GHSA-65pc-fj4g-8rjx"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-65pc-fj4g-8rjx",
+                                                                         "summary":  "Internationalized Domain Names in Applications (IDNA): Specially crafted inputs to idna.encode() can bypass CVE-2024-3651 fix",
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-45409",
+                                                                                         "PYSEC-2026-215"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-jjg7-2v4v-x38h",
+                                                                         "summary":  "Internationalized Domain Names in Applications (IDNA) vulnerable to denial of service from specially crafted inputs to idna.encode",
+                                                                         "aliases":  [
+                                                                                         "CVE-2024-3651",
+                                                                                         "PYSEC-2024-60"
+                                                                                     ]
+                                                                     }
+                                                                 ],
+                                             "groups":  [
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2024-60",
+                                                                            "GHSA-jjg7-2v4v-x38h"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2024-3651",
+                                                                                "GHSA-jjg7-2v4v-x38h",
+                                                                                "PYSEC-2024-60"
+                                                                            ],
+                                                                "max_severity":  "7.5"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2026-215",
+                                                                            "GHSA-65pc-fj4g-8rjx"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2026-45409",
+                                                                                "GHSA-65pc-fj4g-8rjx",
+                                                                                "PYSEC-2026-215"
+                                                                            ],
+                                                                "max_severity":  "6.9"
+                                                            }
+                                                        ]
+                                         },
+                                         {
+                                             "package":  {
+                                                             "name":  "urllib3",
+                                                             "version":  "1.23.0",
+                                                             "ecosystem":  "PyPI",
+                                                             "purl":  "pkg:pypi/urllib3@1.23.0"
+                                                         },
+                                             "vulnerabilities":  [
+                                                                     {
+                                                                         "id":  "PYSEC-2019-132",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2019-11236",
+                                                                                         "GHSA-r64q-w8jr-g9qp"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2019-133",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2019-11324",
+                                                                                         "GHSA-mh33-7rrq-662w"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2020-148",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2020-26137",
+                                                                                         "GHSA-wqvq-5m8c-6g24"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2023-192",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2023-43804",
+                                                                                         "GHSA-v845-jxx5-vc9f"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2023-207",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2018-25091",
+                                                                                         "GHSA-gwvm-45gx-3cf8"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2023-212",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2023-45803",
+                                                                                         "GHSA-g4mx-q9vg-27p4"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2026-141",
+                                                                         "summary":  null,
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-44431",
+                                                                                         "GHSA-qccp-gfcp-xxvc"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2026-1994",
+                                                                         "summary":  "urllib3 streaming API improperly handles highly compressed data",
+                                                                         "aliases":  [
+                                                                                         "CVE-2025-66471",
+                                                                                         "GHSA-2xpw-w6gg-jr37"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2026-1995",
+                                                                         "summary":  "urllib3\u0027s Proxy-Authorization request header isn\u0027t stripped during cross-origin redirects",
+                                                                         "aliases":  [
+                                                                                         "CVE-2024-37891",
+                                                                                         "GHSA-34jh-p97f-mpxf"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2026-1996",
+                                                                         "summary":  "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-21441",
+                                                                                         "GHSA-38jv-5279-wg99"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2026-1999",
+                                                                         "summary":  "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+                                                                         "aliases":  [
+                                                                                         "CVE-2025-50181",
+                                                                                         "GHSA-pq67-6m6q-mj2v"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "PYSEC-2026-4177",
+                                                                         "summary":  "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-97689",
+                                                                                         "GHSA-vxq7-64xx-v4gw"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-2xpw-w6gg-jr37",
+                                                                         "summary":  "urllib3 streaming API improperly handles highly compressed data",
+                                                                         "aliases":  [
+                                                                                         "CVE-2025-66471",
+                                                                                         "PYSEC-2026-1994"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-34jh-p97f-mpxf",
+                                                                         "summary":  "urllib3\u0027s Proxy-Authorization request header isn\u0027t stripped during cross-origin redirects",
+                                                                         "aliases":  [
+                                                                                         "CVE-2024-37891",
+                                                                                         "PYSEC-2026-1995"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-38jv-5279-wg99",
+                                                                         "summary":  "Decompression-bomb safeguards bypassed when following HTTP redirects (streaming API)",
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-21441",
+                                                                                         "PYSEC-2026-1996"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-g4mx-q9vg-27p4",
+                                                                         "summary":  "urllib3\u0027s request body not stripped after redirect from 303 status changes request method to GET",
+                                                                         "aliases":  [
+                                                                                         "CVE-2023-45803",
+                                                                                         "PYSEC-2023-212"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-gwvm-45gx-3cf8",
+                                                                         "summary":  "Authorization Header forwarded on redirect",
+                                                                         "aliases":  [
+                                                                                         "CVE-2018-25091",
+                                                                                         "PYSEC-2023-207"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-mh33-7rrq-662w",
+                                                                         "summary":  "Improper Certificate Validation in urllib3",
+                                                                         "aliases":  [
+                                                                                         "CVE-2019-11324",
+                                                                                         "PYSEC-2019-133"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-pq67-6m6q-mj2v",
+                                                                         "summary":  "urllib3 redirects are not disabled when retries are disabled on PoolManager instantiation",
+                                                                         "aliases":  [
+                                                                                         "CVE-2025-50181",
+                                                                                         "PYSEC-2026-1999"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-qccp-gfcp-xxvc",
+                                                                         "summary":  "urllib3: Sensitive headers forwarded across origins in proxied low-level redirects",
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-44431",
+                                                                                         "PYSEC-2026-141"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-r64q-w8jr-g9qp",
+                                                                         "summary":  "Improper Neutralization of CRLF Sequences in urllib3 library for Python",
+                                                                         "aliases":  [
+                                                                                         "CVE-2019-11236",
+                                                                                         "PYSEC-2019-132"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-v845-jxx5-vc9f",
+                                                                         "summary":  "`Cookie` HTTP header isn\u0027t stripped on cross-origin redirects",
+                                                                         "aliases":  [
+                                                                                         "CVE-2023-43804",
+                                                                                         "PYSEC-2023-192"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-vxq7-64xx-v4gw",
+                                                                         "summary":  "urllib3: HTTPResponse.stream()/read_chunked() buffers an unbounded chunk-size line into memory",
+                                                                         "aliases":  [
+                                                                                         "CVE-2026-97689",
+                                                                                         "PYSEC-2026-4177"
+                                                                                     ]
+                                                                     },
+                                                                     {
+                                                                         "id":  "GHSA-wqvq-5m8c-6g24",
+                                                                         "summary":  "CRLF injection in urllib3",
+                                                                         "aliases":  [
+                                                                                         "CVE-2020-26137",
+                                                                                         "PYSEC-2020-148"
+                                                                                     ]
+                                                                     }
+                                                                 ],
+                                             "groups":  [
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2019-132",
+                                                                            "GHSA-r64q-w8jr-g9qp"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2019-11236",
+                                                                                "GHSA-r64q-w8jr-g9qp",
+                                                                                "PYSEC-2019-132"
+                                                                            ],
+                                                                "max_severity":  "6.1"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2019-133",
+                                                                            "GHSA-mh33-7rrq-662w"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2019-11324",
+                                                                                "GHSA-mh33-7rrq-662w",
+                                                                                "PYSEC-2019-133"
+                                                                            ],
+                                                                "max_severity":  "8.7"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2020-148",
+                                                                            "GHSA-wqvq-5m8c-6g24"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2020-26137",
+                                                                                "GHSA-wqvq-5m8c-6g24",
+                                                                                "PYSEC-2020-148"
+                                                                            ],
+                                                                "max_severity":  "6.9"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2023-192",
+                                                                            "GHSA-v845-jxx5-vc9f"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2023-43804",
+                                                                                "GHSA-v845-jxx5-vc9f",
+                                                                                "PYSEC-2023-192"
+                                                                            ],
+                                                                "max_severity":  "8.1"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2023-207",
+                                                                            "GHSA-gwvm-45gx-3cf8"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2018-25091",
+                                                                                "GHSA-gwvm-45gx-3cf8",
+                                                                                "PYSEC-2023-207"
+                                                                            ],
+                                                                "max_severity":  "6.1"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2023-212",
+                                                                            "GHSA-g4mx-q9vg-27p4"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2023-45803",
+                                                                                "GHSA-g4mx-q9vg-27p4",
+                                                                                "PYSEC-2023-212"
+                                                                            ],
+                                                                "max_severity":  "5.7"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2026-141",
+                                                                            "GHSA-qccp-gfcp-xxvc"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2026-44431",
+                                                                                "GHSA-qccp-gfcp-xxvc",
+                                                                                "PYSEC-2026-141"
+                                                                            ],
+                                                                "max_severity":  "8.2"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2026-1994",
+                                                                            "GHSA-2xpw-w6gg-jr37"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2025-66471",
+                                                                                "GHSA-2xpw-w6gg-jr37",
+                                                                                "PYSEC-2026-1994"
+                                                                            ],
+                                                                "max_severity":  "8.9"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2026-1995",
+                                                                            "GHSA-34jh-p97f-mpxf"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2024-37891",
+                                                                                "GHSA-34jh-p97f-mpxf",
+                                                                                "PYSEC-2026-1995"
+                                                                            ],
+                                                                "max_severity":  "4.4"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2026-1996",
+                                                                            "GHSA-38jv-5279-wg99"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2026-21441",
+                                                                                "GHSA-38jv-5279-wg99",
+                                                                                "PYSEC-2026-1996"
+                                                                            ],
+                                                                "max_severity":  "8.9"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2026-1999",
+                                                                            "GHSA-pq67-6m6q-mj2v"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2025-50181",
+                                                                                "GHSA-pq67-6m6q-mj2v",
+                                                                                "PYSEC-2026-1999"
+                                                                            ],
+                                                                "max_severity":  "5.3"
+                                                            },
+                                                            {
+                                                                "ids":  [
+                                                                            "PYSEC-2026-4177",
+                                                                            "GHSA-vxq7-64xx-v4gw"
+                                                                        ],
+                                                                "aliases":  [
+                                                                                "CVE-2026-97689",
+                                                                                "GHSA-vxq7-64xx-v4gw",
+                                                                                "PYSEC-2026-4177"
+                                                                            ],
+                                                                "max_severity":  "8.9"
+                                                            }
+                                                        ]
+                                         }
+                                     ]
+                    }
+                ]
+}

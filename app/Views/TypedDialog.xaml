@@ -1,0 +1,28 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="HaltLaunch asks" Width="560" SizeToContent="Height" MinHeight="260" MaxHeight="700"
+        WindowStartupLocation="CenterOwner" ResizeMode="NoResize" ShowInTaskbar="False"
+        FontFamily="Segoe UI" Background="{StaticResource CardBackground}">
+    <DockPanel Margin="24,20,24,20">
+        <!-- Cancel is the default button and the Esc button. Closing the window is also No. -->
+        <StackPanel DockPanel.Dock="Bottom" Orientation="Horizontal" HorizontalAlignment="Right" Margin="0,20,0,0">
+            <Button x:Name="OkButton" Content="Confirm" Style="{StaticResource PlainButton}" MinWidth="90" Margin="0,0,10,0"/>
+            <Button x:Name="CancelButton" Content="Cancel (No)" Style="{StaticResource PrimaryButton}" MinWidth="90" IsDefault="True" IsCancel="True"/>
+        </StackPanel>
+        <ScrollViewer VerticalScrollBarVisibility="Auto" Focusable="False">
+            <StackPanel>
+                <TextBox x:Name="QuestionText" Style="{StaticResource ReadOnlyText}" FontSize="15.5" FontWeight="SemiBold" Foreground="{StaticResource TextStrong}"/>
+                <Border x:Name="GivesUpPanel" Background="{StaticResource CautionSoft}" CornerRadius="4" Padding="12" Margin="0,16,0,0">
+                    <StackPanel>
+                        <TextBlock Text="What you give up" FontWeight="SemiBold" FontSize="13" Foreground="{StaticResource CautionBrush}"/>
+                        <TextBox x:Name="GivesUpText" Style="{StaticResource ReadOnlyText}" Margin="0,4,0,0"/>
+                    </StackPanel>
+                </Border>
+                <TextBlock Text="To say yes, type exactly this (capital letters do not matter):" Style="{StaticResource FieldLabel}" Margin="0,16,0,4"/>
+                <TextBox x:Name="PhraseText" Style="{StaticResource ReadOnlyText}" FontWeight="SemiBold" Foreground="{StaticResource TextStrong}"/>
+                <TextBox x:Name="TypedBox" AutomationProperties.Name="Type the phrase here" MaxLength="200" Margin="0,8,0,0"/>
+                <TextBlock x:Name="ProblemText" Style="{StaticResource Body}" Foreground="{StaticResource StopBrush}" Margin="0,6,0,0" Visibility="Collapsed"/>
+            </StackPanel>
+        </ScrollViewer>
+    </DockPanel>
+</Window>

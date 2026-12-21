@@ -1,0 +1,9 @@
+{
+  "name": "hello-node",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Harmless folder for trying run-isolated: no dependencies, the test only prints a line.",
+  "scripts": {
+    "test": "node -e \"console.log('hello from the container')\""
+  }
+}

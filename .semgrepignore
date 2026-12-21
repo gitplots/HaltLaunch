@@ -1,0 +1,10 @@
+# What semgrep leaves out of the pre-push check (.githooks/pre-push).
+# This file replaces semgrep's own list, so its usual entries are repeated here.
+:include .gitignore
+.git/
+node_modules/
+dist/
+# The tests, as in semgrep's own list: they hold deliberately bad samples and fake secrets.
+tests/
+# Names the fake secrets the tests use, each by its exact value.
+.gitleaks.toml

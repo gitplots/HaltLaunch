@@ -1,0 +1,3 @@
+added 3 packages in 2s
+[33mi[39m Safe-chain: Some package versions were suppressed during package metadata resolution due to minimum package age.
+  To disable this check, use: [36m--safe-chain-skip-minimum-package-age[39m

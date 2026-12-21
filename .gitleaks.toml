@@ -1,0 +1,19 @@
+# gitleaks settings for the local pre-commit check (.githooks/pre-commit).
+# The default rules apply. The only exceptions are the fake secrets HaltLaunch's own tests use
+# to check its secret detection (tests/RepoAgentFiles.Tests.ps1, tests/Secrets.Tests.ps1).
+# Each is allowed by its exact value, so a real secret in those files is still caught.
+title = "HaltLaunch"
+
+[extend]
+useDefault = true
+
+[allowlist]
+description = "Fake secrets in HaltLaunch's tests"
+regexes = [
+  '''^sk_live_abc123SECRETVALUE$''',
+  '''^AKIAABCDEFGHIJKLMNOP$''',
+  '''^hunter2xyzSECRET$''',
+  '''^ghp_abcdefSECRET1234$''',
+  '''^xoxb-1234-SECRETPART$''',
+  '''^Enable-Isolation\.ps1$''',
+]

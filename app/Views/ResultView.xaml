@@ -1,0 +1,15 @@
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Margin="0,16,0,0">
+    <Border x:Name="VerdictBand" CornerRadius="4" Padding="14,10" Background="{StaticResource NeutralBrush}">
+        <StackPanel>
+            <TextBlock x:Name="VerdictWord" FontSize="18" FontWeight="Bold" Foreground="White"/>
+            <TextBox x:Name="SummaryText" Style="{StaticResource ReadOnlyText}" Foreground="White" FontSize="13.5" Margin="0,2,0,0"/>
+        </StackPanel>
+    </Border>
+    <StackPanel x:Name="FindingsPanel" Margin="0,10,0,0"/>
+    <StackPanel Orientation="Horizontal" Margin="0,8,0,0">
+        <Button x:Name="OpenTextButton" Content="Open text report" Style="{StaticResource PlainButton}" Margin="0,0,8,0" Visibility="Collapsed"/>
+        <Button x:Name="OpenFolderButton" Content="Open report folder" Style="{StaticResource PlainButton}" Margin="0,0,8,0" Visibility="Collapsed"/>
+        <Button x:Name="OpenOutputButton" Content="Open output folder" Style="{StaticResource PlainButton}" Visibility="Collapsed"/>
+    </StackPanel>
+</StackPanel>

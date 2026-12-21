@@ -1,0 +1,301 @@
+{
+  "addons": [
+    {
+      "id": "basic",
+      "unix": {
+        "lets": "Use the menu, check a GitHub project before you download it, check a downloaded installer or project folder, and look at the lockdown state of this computer.",
+        "givesUp": "Nothing is given up. It adds a HaltLaunch entry to your applications menu and a haltlaunch command for your account; removing it takes them away again."
+      },
+      "name": "Basic",
+      "partOfBasic": true,
+      "lets": "Use the app, check a GitHub project before you download it, check a downloaded installer or project folder, and look at the lockdown state of this PC.",
+      "installs": null,
+      "needs": null,
+      "admin": false,
+      "restart": false,
+      "setup": [ { "command": ".\\setup\\Install-HaltLaunchApp.ps1", "admin": false } ],
+      "remove": [ { "command": ".\\setup\\Install-HaltLaunchApp.ps1 -Uninstall", "admin": false } ],
+      "givesUp": "Nothing is given up. It adds the app's Start menu and desktop shortcuts for your account; removing it takes them away again.",
+      "page": "docs\\addons\\basic.md",
+      "checks": []
+    },
+    {
+      "id": "known-problem-lookups",
+      "unix": {
+        "installs": { "what": "OSV-Scanner", "from": "its maker's GitHub releases", "pin": "osvScanner" },
+        "givesUp": "It downloads one program into your HaltLaunch data folder and sends package names and versions (never your files) to the public OSV database when you check a project."
+      },
+      "name": "Known-problem lookups",
+      "partOfBasic": true,
+      "lets": "Look the packages in a project folder up against the public list of known vulnerabilities.",
+      "installs": { "what": "OSV-Scanner", "from": "winget", "pin": "osvScanner" },
+      "needs": null,
+      "admin": false,
+      "restart": false,
+      "setup": [ { "command": ".\\setup\\Install-Prerequisites.ps1 -Only OsvScanner", "admin": false } ],
+      "remove": [ { "command": ".\\setup\\Install-Prerequisites.ps1 -Only OsvScanner -Remove", "admin": false } ],
+      "givesUp": "It installs one program for your account and sends package names and versions (never your files) to the public OSV database when you check a project.",
+      "page": "docs\\addons\\known-problem-lookups.md",
+      "checks": [
+        { "command": "scan-repo", "when": "always", "adds": "known vulnerabilities in the packages the project's lockfiles list" }
+      ]
+    },
+    {
+      "id": "package-protection",
+      "unix": {
+        "givesUp": "It changes your shell startup files (bash, zsh and PowerShell) so npm and pip installs go through Safe Chain, and a package it blocks will not install."
+      },
+      "name": "Package protection",
+      "partOfBasic": false,
+      "lets": "Block known-bad npm and Python packages while they install.",
+      "installs": { "what": "Aikido Safe Chain", "from": "npm", "pin": "safeChain" },
+      "needs": { "what": "Node.js", "command": "node", "link": "https://nodejs.org/en/download" },
+      "admin": false,
+      "restart": false,
+      "setup": [
+        { "command": ".\\setup\\Install-Prerequisites.ps1 -Only SafeChain", "admin": false },
+        { "command": ".\\setup\\Install-Prerequisites.ps1 -Only SafeChain -SetupShell", "admin": false }
+      ],
+      "remove": [ { "command": ".\\setup\\Install-Prerequisites.ps1 -Only SafeChain -Remove", "admin": false } ],
+      "givesUp": "It changes your PowerShell and Git Bash startup files so npm and pip installs go through Safe Chain, and a package it blocks will not install.",
+      "page": "docs\\addons\\package-protection.md",
+      "checks": [
+        { "command": "lockdown-audit", "when": "always", "adds": "whether Safe Chain is installed and working, and whether Claude Code's install hook is in place" },
+        { "command": "Test-HLSafeChain", "when": "always", "adds": "whether Safe Chain is installed and working" },
+        { "command": "scan-repo", "when": "sometimes", "adds": "npm audit on the project's npm lockfiles" }
+      ]
+    },
+    {
+      "id": "python-tools",
+      "unix": {
+        "needs": { "what": "Python", "command": "python3", "link": "https://www.python.org/downloads/" }
+      },
+      "name": "Python and model scans",
+      "partOfBasic": false,
+      "lets": "Look Python packages up against known vulnerabilities, and scan AI model files for hidden code.",
+      "installs": { "what": "pip-audit and ModelScan, in HaltLaunch's own folder", "from": "pip", "pin": "pythonTools" },
+      "needs": { "what": "Python", "command": "python", "link": "https://www.python.org/downloads/windows/" },
+      "admin": false,
+      "restart": false,
+      "setup": [ { "command": ".\\setup\\Install-Prerequisites.ps1 -Only PythonTools", "admin": false } ],
+      "remove": [ { "command": ".\\setup\\Install-Prerequisites.ps1 -Only PythonTools -Remove", "admin": false } ],
+      "givesUp": "It creates a private Python environment in HaltLaunch's data folder; nothing is installed into your own Python.",
+      "page": "docs\\addons\\python-tools.md",
+      "checks": [
+        { "command": "check-pip", "when": "always", "adds": "known vulnerabilities in the Python package and its dependencies" },
+        { "command": "check-model", "when": "sometimes", "adds": "a scan of any pickle files in the model for hidden code" },
+        { "command": "scan-repo", "when": "sometimes", "adds": "known vulnerabilities in the project's requirements files" }
+      ]
+    },
+    {
+      "id": "online-lookups",
+      "name": "Online lookups",
+      "partOfBasic": false,
+      "lets": "Ask VirusTotal about a file and Socket.dev about a package.",
+      "installs": null,
+      "needs": null,
+      "admin": false,
+      "restart": false,
+      "setup": [ { "command": ".\\setup\\Set-HaltLaunchSecrets.ps1 -Name VirusTotalApiKey,SocketApiKey", "admin": false } ],
+      "remove": [ { "command": ".\\setup\\Set-HaltLaunchSecrets.ps1 -Name VirusTotalApiKey,SocketApiKey -Remove", "admin": false } ],
+      "givesUp": "It stores your free keys encrypted for your account, and a file's fingerprint (never the file) is sent to VirusTotal.",
+      "freeUseOnly": "A free VirusTotal key is for your own, non-commercial use. VirusTotal does not allow it in a commercial product or service, or in a business's own workflows.",
+      "page": "docs\\addons\\online-lookups.md",
+      "checks": [
+        { "command": "check-installer", "when": "always", "adds": "a VirusTotal lookup of the installer's fingerprint" },
+        { "command": "check-download", "when": "always", "adds": "a VirusTotal lookup of the archive's fingerprint" },
+        { "command": "scan-system", "when": "sometimes", "adds": "VirusTotal lookups of unsigned programs" }
+      ]
+    },
+    {
+      "id": "clamav",
+      "unix": {
+        "installs": { "what": "ClamAV", "from": "your system's package manager", "pin": "clamAv" },
+        "givesUp": "ClamAV itself comes from your system's package manager, with a command you run yourself. HaltLaunch downloads its virus definitions (about 110 MB) into your HaltLaunch data folder and fetches new ones from ClamAV's server when you update them."
+      },
+      "name": "Antivirus scan (ClamAV)",
+      "partOfBasic": false,
+      "lets": "Have ClamAV, a free antivirus scanner, look at a file or a project folder you check.",
+      "installs": {
+        "what": "ClamAV",
+        "from": "winget",
+        "pin": "clamAv"
+      },
+      "needs": null,
+      "admin": false,
+      "restart": false,
+      "setup": [
+        {
+          "command": ".\\setup\\Install-ClamAv.ps1",
+          "admin": false
+        }
+      ],
+      "remove": [
+        {
+          "command": ".\\setup\\Install-ClamAv.ps1 -Remove",
+          "admin": false
+        }
+      ],
+      "givesUp": "It downloads ClamAV (about 225 MB) and its virus definitions (about 110 MB) into your HaltLaunch data folder, and fetches new definitions from ClamAV's server when you update them. Your own antivirus may flag the definition files.",
+      "page": "docs\\addons\\clamav.md",
+      "checks": []
+    },
+    {
+      "id": "malware-patterns",
+      "name": "Malware patterns",
+      "partOfBasic": false,
+      "lets": "Have YARA-X match a file or a project folder against written-down patterns of known malware (YARA rules).",
+      "installs": { "what": "YARA-X and the YARA Forge core rules", "from": "their makers' GitHub releases", "pin": "yaraX" },
+      "needs": null,
+      "admin": false,
+      "restart": false,
+      "setup": [ { "command": ".\\setup\\Install-YaraX.ps1", "admin": false } ],
+      "remove": [ { "command": ".\\setup\\Install-YaraX.ps1 -Remove", "admin": false } ],
+      "givesUp": "It downloads YARA-X (about 10 MB) and a rule file (about 8 MB on disk) into your HaltLaunch data folder. The rule file holds rules under several licences, each named in the rule itself; some limit what you may do with them. Your own antivirus may flag or remove the rule file, because it holds the patterns of known malware.",
+      "page": "docs\\addons\\malware-patterns.md",
+      "checks": [
+        { "command": "check-installer", "when": "always", "adds": "known malware patterns in the file (YARA rules)" },
+        { "command": "scan-repo", "when": "always", "adds": "known malware patterns in the project's files (YARA rules)" }
+      ]
+    },
+    {
+      "id": "program-abilities",
+      "name": "What a program can do",
+      "partOfBasic": false,
+      "lets": "Have capa read a program's code without running it and name what the program is able to do.",
+      "installs": { "what": "capa", "from": "its maker's GitHub releases", "pin": "capa" },
+      "needs": null,
+      "admin": false,
+      "restart": false,
+      "setup": [ { "command": ".\\setup\\Install-Capa.ps1", "admin": false } ],
+      "remove": [ { "command": ".\\setup\\Install-Capa.ps1 -Remove", "admin": false } ],
+      "givesUp": "It downloads capa (about 35 to 46 MB) into your HaltLaunch data folder, and checking a program takes longer: seconds for a small program, minutes for a large one.",
+      "page": "docs\\addons\\program-abilities.md",
+      "checks": [
+        { "command": "check-installer", "when": "sometimes", "adds": "what a program can do, read from its code (capa)" }
+      ]
+    },
+    {
+      "id": "safe-box",
+      "unix": {
+        "lets": "Run something risky sealed off from the rest of the computer.",
+        "ways": [
+          {
+            "name": "Docker",
+            "kind": "program",
+            "command": "docker",
+            "link": "https://docs.docker.com/get-started/get-docker/",
+            "gives": "A throwaway container with no network. You install Docker yourself from its maker or your package manager; HaltLaunch never installs it. It must be running when you use it."
+          }
+        ],
+        "admin": false,
+        "restart": false,
+        "setup": [],
+        "remove": [],
+        "givesUp": "Docker is a program you install yourself from Docker's own page or your package manager; HaltLaunch does not install it."
+      },
+      "name": "Safe box",
+      "partOfBasic": false,
+      "lets": "Run something risky sealed off from the rest of the PC.",
+      "installs": null,
+      "needs": null,
+      "ways": [
+        { "name": "Docker Desktop", "kind": "program", "command": "docker", "link": "https://www.docker.com/products/docker-desktop/", "gives": "A throwaway container with no network. You install Docker Desktop yourself from its maker; HaltLaunch never installs it. It must be running when you use it." },
+        { "name": "Windows Sandbox", "kind": "admin", "gives": "A throwaway copy of Windows. It is a Windows feature (Windows Pro or Enterprise only), switched on by an administrator step that you run yourself, then a restart." }
+      ],
+      "admin": true,
+      "restart": true,
+      "setup": [ { "command": ".\\setup\\Enable-Isolation.ps1", "admin": true } ],
+      "remove": [ { "command": ".\\setup\\Enable-Isolation.ps1 -Remove", "admin": true } ],
+      "givesUp": "Either way is enough. Windows Sandbox needs a Windows feature switched on, an administrator window and a restart. Docker Desktop is a program you install yourself from Docker's own page; HaltLaunch does not install it.",
+      "page": "docs\\addons\\safe-box.md",
+      "checks": []
+    },
+    {
+      "id": "image-scan",
+      "name": "Container image scan",
+      "partOfBasic": false,
+      "lets": "Have Grype look for known vulnerabilities in a container image before run-isolated runs anything in it.",
+      "installs": { "what": "Grype", "from": "its maker's GitHub releases", "pin": "grype" },
+      "needs": null,
+      "admin": false,
+      "restart": false,
+      "setup": [ { "command": ".\\setup\\Install-Grype.ps1", "admin": false } ],
+      "remove": [ { "command": ".\\setup\\Install-Grype.ps1 -Remove", "admin": false } ],
+      "givesUp": "It downloads Grype (about 30 MB) into your HaltLaunch data folder. Grype then fetches its vulnerability database from its maker's server (grype.anchore.io): a download of about 245 MB that takes about 4.3 GB of disk space, fetched again at most once a day when you run something in a container. Each scan first writes a copy of the image to a temporary file, which is deleted afterwards.",
+      "page": "docs\\addons\\image-scan.md",
+      "checks": [
+        { "command": "run-isolated", "when": "sometimes", "adds": "known vulnerabilities in the container image" }
+      ]
+    },
+    {
+      "id": "email-alerts",
+      "unix": {
+        "givesUp": "It stores a mail app password encrypted for your account, and a short alert text leaves this computer by email."
+      },
+      "name": "Email alerts",
+      "partOfBasic": false,
+      "lets": "Send you an email when something serious is found.",
+      "installs": null,
+      "needs": null,
+      "admin": false,
+      "restart": false,
+      "setup": [ { "command": ".\\setup\\Set-HaltLaunchSecrets.ps1 -Name GmailAppPassword", "admin": false } ],
+      "remove": [ { "command": ".\\setup\\Set-HaltLaunchSecrets.ps1 -Name GmailAppPassword -Remove", "admin": false } ],
+      "givesUp": "It stores a mail app password encrypted for your account, and a short alert text leaves this PC by email.",
+      "page": "docs\\addons\\email-alerts.md",
+      "checks": [
+        { "command": "weekly-review", "when": "sometimes", "adds": "an alert email when the weekly review finds something red", "plain": "no alert email will be sent" }
+      ]
+    },
+    {
+      "id": "background-watching",
+      "unix": {
+        "lets": "Check new downloads by itself and run a weekly review.",
+        "admin": false,
+        "setup": [ { "command": ".\\setup\\Register-HaltLaunchUserTasks.ps1", "admin": false } ],
+        "remove": [ { "command": ".\\setup\\Register-HaltLaunchUserTasks.ps1 -Unregister", "admin": false } ],
+        "givesUp": "It adds two background tasks of your own (no administrator): the watcher and the weekly review. The admin checks are separate and optional: one small read-only script that runs as root, which you start yourself with sudo.",
+        "checks": []
+      },
+      "name": "Background watching",
+      "partOfBasic": false,
+      "lets": "Check new downloads by itself and run a weekly review, including the checks that need administrator rights.",
+      "installs": null,
+      "needs": null,
+      "admin": true,
+      "restart": false,
+      "setup": [ { "command": ".\\setup\\Register-HaltLaunchTasks.ps1", "admin": true } ],
+      "remove": [ { "command": ".\\setup\\Register-HaltLaunchTasks.ps1 -Unregister", "admin": true } ],
+      "givesUp": "It adds scheduled tasks, one of which runs as SYSTEM from a protected folder, and needs an administrator window to set up.",
+      "page": "docs\\addons\\background-watching.md",
+      "checks": [
+        { "command": "scan-system", "when": "always", "adds": "the scheduled tasks that only the SYSTEM account can see" },
+        { "command": "lockdown-audit", "when": "always", "adds": "the Security log size and the audit policy", "adminCanRead": true },
+        { "command": "post-run-check", "when": "always", "adds": "the Security log events from the time of the run", "adminCanRead": true }
+      ]
+    },
+    {
+      "id": "virtual-machines",
+      "systems": [ "Windows" ],
+      "name": "Virtual machines",
+      "partOfBasic": false,
+      "lets": "Run checks inside a virtual machine.",
+      "installs": null,
+      "needs": null,
+      "admin": true,
+      "restart": true,
+      "setup": [
+        { "command": ".\\setup\\Enable-Isolation.ps1 -HyperVOnly", "admin": true },
+        { "command": ".\\setup\\Enable-VMAccess.ps1", "admin": true }
+      ],
+      "remove": [
+        { "command": ".\\setup\\Enable-VMAccess.ps1 -Remove", "admin": true },
+        { "command": ".\\setup\\Enable-Isolation.ps1 -Remove -HyperVOnly", "admin": true }
+      ],
+      "givesUp": "It switches Hyper-V on (Windows Pro or Enterprise only), adds you to a Windows group, and needs two administrator scripts, a restart and a sign-out.",
+      "page": "docs\\addons\\virtual-machines.md",
+      "checks": []
+    }
+  ]
+}

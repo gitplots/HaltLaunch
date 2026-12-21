@@ -1,0 +1,31 @@
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <TextBlock Text="Automation" Style="{StaticResource PageTitle}"/>
+    <TextBlock Style="{StaticResource PageIntro}"
+               Text="The Downloads watcher and the weekly tasks. The app only shows their state and runs one look or one review when you click; switching the tasks on or off is an admin script you run yourself."/>
+
+    <Border Style="{StaticResource Card}">
+        <StackPanel>
+            <DockPanel>
+                <Button x:Name="RefreshButton" DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource PlainButton}"/>
+                <TextBlock Text="Scheduled tasks" Style="{StaticResource CardTitle}"/>
+            </DockPanel>
+            <StackPanel x:Name="TasksPanel" Margin="0,8,0,0"/>
+            <TextBlock x:Name="WatcherText" Style="{StaticResource Body}" Margin="0,10,0,0"/>
+            <StackPanel x:Name="SetupPanel" Margin="0,10,0,0"/>
+        </StackPanel>
+    </Border>
+
+    <StackPanel x:Name="CardsPanel"/>
+
+    <Border Style="{StaticResource Card}">
+        <StackPanel>
+            <TextBlock Text="What the watcher and the tasks wrote last (30 lines)" Style="{StaticResource CardTitle}"/>
+            <TextBox x:Name="LogBox" Style="{StaticResource ReadOnlyText}" FontFamily="Consolas" FontSize="12" Margin="0,8,0,0"
+                     AutomationProperties.Name="Automation log"/>
+        </StackPanel>
+    </Border>
+
+    <TextBlock Text="Admin steps (you run these yourself)" Style="{StaticResource CardTitle}" Margin="0,14,0,8"/>
+    <StackPanel x:Name="AdminPanel"/>
+</StackPanel>

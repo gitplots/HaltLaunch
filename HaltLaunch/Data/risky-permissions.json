@@ -1,0 +1,28 @@
+{
+  "allSites": ["<all_urls>", "*://*/*", "http://*/*", "https://*/*", "file:///*"],
+  "high": {
+    "debugger": "take full control of pages, like a remote debugger",
+    "nativeMessaging": "talk to programs installed on this PC",
+    "proxy": "route your browsing through a server it chooses",
+    "webRequestBlocking": "intercept and change your web traffic",
+    "cookies": "read your sign-in cookies",
+    "desktopCapture": "record your screen",
+    "tabCapture": "record what a tab shows and plays",
+    "management": "switch other extensions on and off",
+    "privacy": "change the browser's privacy settings",
+    "clipboardRead": "read what you copy",
+    "history": "read your browsing history"
+  },
+  "medium": {
+    "scripting": "run its code inside pages",
+    "webRequest": "watch your web traffic",
+    "tabs": "see the address and title of every tab",
+    "webNavigation": "see every page you go to",
+    "downloads": "start and manage downloads",
+    "bookmarks": "read and change bookmarks",
+    "identity": "use your browser sign-in",
+    "geolocation": "see your location",
+    "declarativeNetRequestWithHostAccess": "block or redirect requests on sites it has access to",
+    "background": "keep running when the browser is closed"
+  }
+}

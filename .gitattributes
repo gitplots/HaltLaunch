@@ -1,0 +1,14 @@
+# The hook script's SHA-256 is recorded in HaltLaunch/Data/hook-hash.json and checked by
+# lockdown-audit, so git must never change its line endings.
+tools/safe-chain-hook.js -text
+
+# Files that Linux reads must keep Unix line endings.
+tools/linux-test/Dockerfile text eol=lf
+*.sh text eol=lf
+
+# These two are checked for Windows line endings, wherever the project is checked out.
+*.cmd text eol=crlf
+setup/Start-HaltLaunchSetup.ps1 text eol=crlf
+
+# Git runs the local check hooks with sh, which needs Unix line endings.
+.githooks/* text eol=lf

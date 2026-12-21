@@ -1,0 +1,20 @@
+{
+  "numStartups": 3,
+  "mcpServers": {
+    "pinned-npx": { "command": "npx", "args": ["-y", "@scope/server-a@1.2.3"], "env": { "API_TOKEN": "FAKE-TOKEN-DO-NOT-LEAK" } },
+    "unpinned-npx": { "command": "cmd", "args": ["/c", "npx", "-y", "some-mcp-server"] },
+    "latest-npx": { "command": "npx.cmd", "args": ["--yes", "other-server@latest", "--port", "1"] },
+    "local-node": { "command": "node", "args": ["C:\\tools\\server.js"] },
+    "remote": { "type": "http", "url": "https://mcp.example.com/v1/sse?key=FAKE-URL-KEY", "headers": { "Authorization": "Bearer FAKE-HEADER" } }
+  },
+  "projects": {
+    "C:/Users/x/.dup": { "allowedTools": [] },
+    "c:/Users/x/.dup": { "allowedTools": [] },
+    "C:/Users/x/proj": {
+      "mcpServers": {
+        "uvx-unpinned": { "command": "uvx", "args": ["mcp-server-git"] },
+        "uvx-pinned": { "command": "uvx", "args": ["--from", "mcp-server-fetch==2025.1.17", "mcp-server-fetch"] }
+      }
+    }
+  }
+}

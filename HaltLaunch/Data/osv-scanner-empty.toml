@@ -1,0 +1,2 @@
+# Deliberately empty. scan-repo passes this to OSV-Scanner with --config so that an
+# osv-scanner.toml inside the repo being scanned cannot tell the scanner to ignore anything.

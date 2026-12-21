@@ -1,0 +1,12 @@
+reports/
+*.key
+*.secret
+*.log
+.env
+dist/
+
+# What this person accepted is kept in their own data folder; an older copy here is theirs alone.
+HaltLaunch/Data/accepted-findings.json
+
+# Each person's own words to keep out of the project (see tests\NoPersonalDetails.Tests.ps1).
+.private-words

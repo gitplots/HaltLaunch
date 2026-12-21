@@ -1,0 +1,7 @@
+
+Safe-chain: [1mblocked 1 direct package download request(s) due to minimum package age[22m:
+ - brandnew@4.0.0 (https://registry.npmjs.org/brandnew/-/brandnew-4.0.0.tgz)
+  To disable this check, use: [36m--safe-chain-skip-minimum-package-age[39m
+
+Safe-chain: Exiting without installing packages blocked by the direct download minimum package age check.
+

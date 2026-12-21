@@ -1,0 +1,110 @@
+# Runs the tests and the lint on every push and pull request, on the four systems HaltLaunch
+# supports: Windows PowerShell 5.1, PowerShell 7 on Windows, on Ubuntu and on macOS. Then, on
+# Ubuntu and macOS, it builds the download, checks its SHA-256, unpacks it and starts it the
+# way a person would, and runs two read-only checks on that system.
+# Read-only: it uploads and publishes nothing, and it uses no secret.
+# The module versions are the ones CONTRIBUTING.md names. Each action is pinned by its commit.
+name: Checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    name: ${{ matrix.name }}
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - name: Windows PowerShell 5.1
+            os: windows-2025
+            shell: powershell
+            program: powershell.exe
+          - name: Windows, PowerShell 7
+            os: windows-2025
+            shell: pwsh
+            program: pwsh
+          - name: Ubuntu, PowerShell 7
+            os: ubuntu-24.04
+            shell: pwsh
+            program: pwsh
+          - name: macOS, PowerShell 7
+            os: macos-15
+            shell: pwsh
+            program: pwsh
+    defaults:
+      run:
+        shell: ${{ matrix.shell }}
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Pester and PSScriptAnalyzer (pinned)
+        run: |
+          Set-PSRepository -Name PSGallery -InstallationPolicy Trusted
+          Install-Module Pester -RequiredVersion 5.9.2 -Scope CurrentUser -Force -SkipPublisherCheck
+          Install-Module PSScriptAnalyzer -RequiredVersion 1.25.0 -Scope CurrentUser -Force
+
+      - name: Tests and lint
+        run: |
+          & '${{ matrix.program }}' -NoProfile -File (Join-Path 'tools' 'Invoke-Checks.ps1')
+          exit $LASTEXITCODE
+
+  first-start:
+    name: First start from the download (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-15]
+    steps:
+      - name: Get the code
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: The shell scripts parse
+        shell: sh
+        run: |
+          sh -n install.sh
+          sh -n start-haltlaunch.sh
+
+      - name: Build the download and check its SHA-256
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $out = Join-Path $env:RUNNER_TEMP 'rel'
+          & (Join-Path 'tools' 'New-HaltLaunchZip.ps1') -OutFile (Join-Path $out 'HaltLaunch.zip') -Confirm:$false
+          foreach ($line in Get-Content -LiteralPath (Join-Path $out 'SHA256SUMS')) {
+              $expected, $name = $line -split '\s+\*?', 2
+              $actual = (Get-FileHash -LiteralPath (Join-Path $out $name) -Algorithm SHA256).Hash.ToLowerInvariant()
+              if ($actual -cne $expected) { throw "SHA256SUMS does not match $name" }
+              "$name matches SHA256SUMS"
+          }
+
+      - name: Unpack it and start it
+        shell: sh
+        run: |
+          mkdir "$RUNNER_TEMP/unpacked"
+          tar -xzf "$RUNNER_TEMP"/rel/HaltLaunch-*.tar.gz -C "$RUNNER_TEMP/unpacked"
+          cd "$RUNNER_TEMP"/unpacked/HaltLaunch-*
+          test -x start-haltlaunch.sh
+          ./start-haltlaunch.sh -Status
+
+      - name: Two read-only checks run on this system
+        shell: pwsh
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $folder = Get-ChildItem -LiteralPath (Join-Path $env:RUNNER_TEMP 'unpacked') -Directory | Select-Object -First 1
+          Import-Module (Join-Path (Join-Path $folder.FullName 'HaltLaunch') 'HaltLaunch.psd1')
+          lockdown-audit
+          scan-system

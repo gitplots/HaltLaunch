@@ -1,0 +1,48 @@
+<StackPanel xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+            xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+    <TextBlock Text="Machines" Style="{StaticResource PageTitle}"/>
+    <TextBlock Style="{StaticResource PageIntro}"
+               Text="Run the checks inside one of your Hyper-V virtual machines instead of on this PC. Add a machine here, then pick it under &quot;Run on&quot; at the bottom left."/>
+
+    <Border Style="{StaticResource Card}">
+        <StackPanel>
+            <DockPanel>
+                <Button x:Name="RefreshButton" DockPanel.Dock="Right" Content="Refresh" Style="{StaticResource PlainButton}"/>
+                <TextBlock Text="Access to Hyper-V" Style="{StaticResource CardTitle}"/>
+            </DockPanel>
+            <Border x:Name="AccessBand" CornerRadius="4" Padding="10" Margin="0,10,0,0" Background="{StaticResource NeutralSoft}">
+                <TextBox x:Name="AccessText" Style="{StaticResource ReadOnlyText}"/>
+            </Border>
+        </StackPanel>
+    </Border>
+
+    <Border Style="{StaticResource Card}">
+        <StackPanel>
+            <TextBlock Text="Your machines" Style="{StaticResource CardTitle}"/>
+            <StackPanel x:Name="MachinesPanel" Margin="0,8,0,0"/>
+            <TextBlock Text="Add a virtual machine (its name in Hyper-V)" Style="{StaticResource FieldLabel}" Margin="0,12,0,4"/>
+            <DockPanel>
+                <Button x:Name="AddButton" DockPanel.Dock="Right" Content="Add" Style="{StaticResource PlainButton}" Margin="8,0,0,0"/>
+                <ComboBox x:Name="NameBox" IsEditable="True" AutomationProperties.Name="Name of the virtual machine to add"/>
+            </DockPanel>
+            <TextBlock x:Name="SavedText" Style="{StaticResource Muted}" Margin="0,8,0,0"/>
+        </StackPanel>
+    </Border>
+
+    <Border Style="{StaticResource Card}">
+        <StackPanel>
+            <TextBlock Text="What the virtual machine needs" Style="{StaticResource CardTitle}"/>
+            <TextBlock Style="{StaticResource Body}" Margin="0,6,0,0"
+                       Text="1. HaltLaunch installed inside it, for the account you sign in with (from the HaltLaunch ISO: run Install-HaltLaunchApp.ps1 there)."/>
+            <TextBlock Style="{StaticResource Body}" Margin="0,4,0,0"
+                       Text="2. A standard account, not an administrator. The app checks this and runs nothing if the account is an administrator, because everything would then run elevated inside the VM."/>
+            <TextBlock Style="{StaticResource Body}" Margin="0,4,0,0"
+                       Text="3. If the VM refuses the sign-in for a standard account: inside the VM, add that account to the group &quot;Remote Management Users&quot;."/>
+            <TextBlock Style="{StaticResource Muted}" Margin="0,10,0,0"
+                       Text="With a machine selected: folders and files you type are paths inside the VM. Questions a task would ask are answered No there. Reports are copied to Documents\SecurityReviews_&lt;machine name&gt; on this PC, and the Dashboard shows those. Isolate, Automation, Settings actions, accepting and acknowledging only work on this PC. The connection goes through Hyper-V, not the network. The account's password is asked once each time you open the app, kept in memory only, and never saved."/>
+        </StackPanel>
+    </Border>
+
+    <TextBlock Text="Admin steps (you run these yourself)" Style="{StaticResource CardTitle}" Margin="0,14,0,8"/>
+    <StackPanel x:Name="AdminPanel"/>
+</StackPanel>
