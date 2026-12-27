@@ -51,6 +51,7 @@ Describe 'Start HaltLaunch.cmd' -Skip:([IO.Path]::DirectorySeparatorChar -ne '\'
         $markers = @(
             'set "HALTLAUNCH_ROOT=%~dp0"',
             'if not exist "%~dp0HaltLaunch\HaltLaunch.psd1" goto missing',
+            'set "PSModulePath="',
             'Unblock-File',
             '-File "%~dp0setup\Start-HaltLaunchSetup.ps1"',
             'if errorlevel 1 goto failed',
@@ -176,13 +177,14 @@ Describe 'tools\New-HaltLaunchZip.ps1' {
     It 'lists the program, the app, the setup, the add-on and reference pages, the README and the .cmd' {
         $relative = @(Get-HLZipFileList -SourceRoot $script:ProjectRoot | ForEach-Object { $_.Relative })
         $relative | Should -Contain 'Start HaltLaunch.cmd'
+        $relative | Should -Contain 'Open HaltLaunch.cmd'
         $relative | Should -Contain 'README.md'
         $relative | Should -Contain 'LICENSE'
         $relative | Should -Contain 'NOTICE'
         $relative | Should -Contain 'THIRD-PARTY-NOTICES.md'
         $relative | Should -Contain 'HaltLaunch\HaltLaunch.psd1'
         $relative | Should -Contain 'app\Start-HaltLaunchApp.ps1'
-        @($relative | Where-Object { $_ -notmatch '^(HaltLaunch|app|setup|docs\\addons|docs\\reference)\\' -and $_ -notin @('docs\glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'SECURITY.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md', 'Start HaltLaunch.cmd') }).Count | Should -Be 0
+        @($relative | Where-Object { $_ -notmatch '^(HaltLaunch|app|setup|docs\\addons|docs\\reference)\\' -and $_ -notin @('docs\glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'SECURITY.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md', 'Start HaltLaunch.cmd', 'Open HaltLaunch.cmd') }).Count | Should -Be 0
         @($relative | Where-Object { $_ -match '(^|\\)(\.git|dist|tests|tools|reports|\.superpowers|superpowers)(\\|$)' }).Count | Should -Be 0
         @($relative | Group-Object | Where-Object Count -gt 1).Count | Should -Be 0
     }
@@ -205,6 +207,7 @@ Describe 'tools\New-HaltLaunchZip.ps1' {
             $names = @($zip.Entries | ForEach-Object { $_.FullName })
             $names.Count | Should -Be $files.Count
             $names | Should -Contain 'Start HaltLaunch.cmd'
+            $names | Should -Contain 'Open HaltLaunch.cmd'
             $names | Should -Contain 'HaltLaunch/HaltLaunch.psd1'
             @($names | Where-Object { $_ -match '\\' }).Count | Should -Be 0
             $zip.GetEntry('HaltLaunch/Data/accepted-findings.json') | Should -BeNullOrEmpty

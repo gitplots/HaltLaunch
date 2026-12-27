@@ -9,7 +9,7 @@
     unless you name another -OutFile. Nothing is downloaded or installed.
 
     In the ZIP (top level, no wrapping folder): HaltLaunch\, app\, setup\, docs\addons\,
-    docs\reference\, docs\glossary.md, README.md, LICENSE, NOTICE, THIRD-PARTY-NOTICES.md, SECURITY.md, THREAT_MODEL.md, CONTRIBUTING.md and Start HaltLaunch.cmd. Only files that
+    docs\reference\, docs\glossary.md, README.md, LICENSE, NOTICE, THIRD-PARTY-NOTICES.md, SECURITY.md, THREAT_MODEL.md, CONTRIBUTING.md, Start HaltLaunch.cmd and Open HaltLaunch.cmd. Only files that
     are in git go in, so no reports, secrets or scratch files. The list of findings you
     accepted is NOT shipped (it is kept in your own data folder, and the ZIP has no such file). tools\ is not in
     the ZIP (the Claude Code hook stays a git-checkout feature).
@@ -48,7 +48,7 @@ function Get-HLZipFileList {
     )
 
     $root = [System.IO.Path]::GetFullPath($SourceRoot).TrimEnd('\', '/')
-    $trees = @('HaltLaunch', 'app', 'setup', 'docs/addons', 'docs/reference', 'docs/glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'SECURITY.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md', $(if ($For -eq 'Tar') { 'start-haltlaunch.sh' } else { 'Start HaltLaunch.cmd' }))
+    $trees = @('HaltLaunch', 'app', 'setup', 'docs/addons', 'docs/reference', 'docs/glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'SECURITY.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md') + @(if ($For -eq 'Tar') { 'start-haltlaunch.sh' } else { 'Start HaltLaunch.cmd', 'Open HaltLaunch.cmd' })
     $relative = @()
     if (Test-Path -LiteralPath (Join-Path -Path $root -ChildPath '.git')) {
         # Only what git tracks: git-ignored and scratch files can never get in the ZIP.

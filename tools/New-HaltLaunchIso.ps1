@@ -9,7 +9,7 @@
     Uses the ISO writer that is part of Windows (IMAPI2); nothing is downloaded or installed.
 
     On the ISO: HaltLaunch\, app\, setup\, docs\addons\, docs\reference\, docs\glossary.md,
-    README.md, LICENSE, NOTICE, THIRD-PARTY-NOTICES.md, SECURITY.md, THREAT_MODEL.md, CONTRIBUTING.md and Start HaltLaunch.cmd (only files that are in git, so no reports,
+    README.md, LICENSE, NOTICE, THIRD-PARTY-NOTICES.md, SECURITY.md, THREAT_MODEL.md, CONTRIBUTING.md, Start HaltLaunch.cmd and Open HaltLaunch.cmd (only files that are in git, so no reports,
     secrets or scratch files), README-VM.txt and SHA256SUMS.txt. The list of findings you
     accepted is NOT shipped (it is kept in the person's own data folder), so the VM starts with nothing accepted.
 
@@ -29,7 +29,7 @@ param(
 Set-StrictMode -Version Latest
 
 # The folders and files that go on the ISO (the same ones go in the ZIP, tools\New-HaltLaunchZip.ps1).
-$script:HLIsoTrees = @('HaltLaunch', 'app', 'setup', 'docs/addons', 'docs/reference', 'docs/glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'SECURITY.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md', 'Start HaltLaunch.cmd')
+$script:HLIsoTrees = @('HaltLaunch', 'app', 'setup', 'docs/addons', 'docs/reference', 'docs/glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'SECURITY.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md', 'Start HaltLaunch.cmd', 'Open HaltLaunch.cmd')
 
 function Get-HLIsoFileList {
     <#

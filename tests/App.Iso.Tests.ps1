@@ -15,8 +15,9 @@ Describe 'Get-HLIsoFileList' {
         $relative | Should -Contain 'README-VM.txt'
         $relative | Should -Not -Contain 'SHA256SUMS.txt'
         $relative | Should -Contain 'Start HaltLaunch.cmd'
+        $relative | Should -Contain 'Open HaltLaunch.cmd'
         $relative | Should -Contain 'README.md'
-        @($relative | Where-Object { $_ -notmatch '^(HaltLaunch|app|setup|docs\\addons|docs\\reference)\\' -and $_ -notin @('README-VM.txt', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'SECURITY.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md', 'Start HaltLaunch.cmd', 'docs\glossary.md') }).Count | Should -Be 0
+        @($relative | Where-Object { $_ -notmatch '^(HaltLaunch|app|setup|docs\\addons|docs\\reference)\\' -and $_ -notin @('README-VM.txt', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'SECURITY.md', 'THREAT_MODEL.md', 'CONTRIBUTING.md', 'Start HaltLaunch.cmd', 'Open HaltLaunch.cmd', 'docs\glossary.md') }).Count | Should -Be 0
     }
 
     It 'has no git data, no dist, no tests, no reports and nothing twice' {

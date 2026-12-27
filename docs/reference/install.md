@@ -10,6 +10,9 @@ them needs an administrator window or an account.
 2. Right-click it and choose Extract All.
 3. Open the new folder and double-click `Start HaltLaunch.cmd`.
 
+Later, `Open HaltLaunch.cmd` in the same folder opens the app without the setup, for when you
+have no Desktop or Start menu icon.
+
 This is the way to choose when you want to look at everything before anything runs.
 
 ## 2. Two lines: download the installer, read it, run it

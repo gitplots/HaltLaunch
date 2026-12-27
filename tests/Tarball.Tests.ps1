@@ -42,7 +42,7 @@ Describe 'the tar.gz download' {
     BeforeAll {
         $script:Src = Join-Path $TestDrive 'src'
         $deep = 'docs\reference\' + ('a-rather-long-folder-name-that-goes-on\' * 3) + 'a-page-with-a-long-name.md'
-        $script:Files = foreach ($pair in @(@('README.md', 'read me'), @('start-haltlaunch.sh', "#!/bin/sh`n"), @('HaltLaunch\HaltLaunch.psd1', '@{}'), @('Start HaltLaunch.cmd', ('x' * 700)), @($deep, 'deep'))) {
+        $script:Files = foreach ($pair in @(@('README.md', 'read me'), @('start-haltlaunch.sh', "#!/bin/sh`n"), @('HaltLaunch\HaltLaunch.psd1', '@{}'), @('Start HaltLaunch.cmd', ('x' * 700)), @('Open HaltLaunch.cmd', 'open'), @($deep, 'deep'))) {
             $full = Join-Path $script:Src ($pair[0].Replace('\', [string][IO.Path]::DirectorySeparatorChar))
             $null = New-Item -ItemType Directory -Path (Split-Path -Parent $full) -Force
             [IO.File]::WriteAllText($full, $pair[1])
@@ -54,13 +54,13 @@ Describe 'the tar.gz download' {
     }
 
     It 'holds every file once, under the one top folder, with forward slashes' {
-        $script:Entries.Count | Should -Be 5
+        $script:Entries.Count | Should -Be 6
         foreach ($entry in $script:Entries) { $entry.Name | Should -Match '^HaltLaunch-1\.2\.3/[^\\]+$' }
         @($script:Entries | ForEach-Object { $_.Name }) | Should -Contain 'HaltLaunch-1.2.3/HaltLaunch/HaltLaunch.psd1'
     }
     It 'keeps each file''s bytes, and every header''s checksum is right' {
         ($script:Entries | Where-Object { $_.Name -like '*/README.md' }).Text | Should -Be 'read me'
-        ($script:Entries | Where-Object { $_.Name -like '*.cmd' }).Size | Should -Be 700
+        ($script:Entries | Where-Object { $_.Name -like '*/Start HaltLaunch.cmd' }).Size | Should -Be 700
         @($script:Entries | Where-Object { -not $_.SumOk }).Count | Should -Be 0
         @($script:Entries | Where-Object { $_.Magic -ne 'ustar' }).Count | Should -Be 0
     }
@@ -98,7 +98,9 @@ Describe 'the tar.gz download' {
         $zipList = @(Get-HLZipFileList -SourceRoot $script:Src | ForEach-Object { $_.Relative })
         $tarList | Should -Contain 'start-haltlaunch.sh'
         $tarList | Should -Not -Contain 'Start HaltLaunch.cmd'
+        $tarList | Should -Not -Contain 'Open HaltLaunch.cmd'
         $zipList | Should -Contain 'Start HaltLaunch.cmd'
+        $zipList | Should -Contain 'Open HaltLaunch.cmd'
         $zipList | Should -Not -Contain 'start-haltlaunch.sh'
     }
     It 'the checksum file lists both downloads' {

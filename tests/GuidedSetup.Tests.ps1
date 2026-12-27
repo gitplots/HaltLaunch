@@ -346,6 +346,7 @@ Describe 'the guided setup' {
             $out | Should -Match '(?i)no HaltLaunch icon on your Desktop or in the Start menu'
             $out | Should -Match ([regex]::Escape("HaltLaunch is in this folder: $script:Root"))
             $out | Should -Match '(?i)it was not opened'
+            $out | Should -Match 'double-click "Open HaltLaunch\.cmd" in that folder'
             $out | Should -Match ([regex]::Escape((Join-Path $script:Root 'app\Start-HaltLaunchApp.ps1')))
             $out | Should -Match 'Add HaltLaunch to your Desktop and Start menu'
         }

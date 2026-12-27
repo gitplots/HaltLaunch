@@ -2,6 +2,17 @@
 
 What changed in each release of HaltLaunch, newest first.
 
+## Not released yet
+
+- **`Open HaltLaunch.cmd` (Windows).** A file in the HaltLaunch folder that opens the app when you
+  double-click it, for when there is no Desktop or Start menu icon. It is in the ZIP, on the disc
+  image for virtual machines and in the installed folder. It installs and changes nothing. When
+  the guided setup cannot open the app because there is no icon, it now names this file.
+- **Fixed: `Start HaltLaunch.cmd` started from a PowerShell 7 window.** Windows PowerShell was
+  handed PowerShell 7's module folders and could not find its own commands, so the setup failed.
+  Both `.cmd` files now clear that list for their own window only. A double-click in the folder
+  was never affected.
+
 ## 0.4.1 (2026-12-27)
 
 Fixes to the guided setup on Windows.

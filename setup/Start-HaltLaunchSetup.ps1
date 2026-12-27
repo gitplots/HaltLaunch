@@ -990,7 +990,7 @@ function Invoke-HaltLaunchSetup {
                 $folder = ([string]$script:SetupRoot).TrimEnd('\')
                 Write-SetupLine 'There is no HaltLaunch icon on your Desktop or in the Start menu, so there is nothing to click yet.'
                 Write-SetupLine "HaltLaunch is in this folder: $folder"
-                Write-SetupLine 'So it was not opened. To open the app, run this line in PowerShell:'
+                Write-SetupLine 'So it was not opened. To open the app, double-click "Open HaltLaunch.cmd" in that folder, or run this line in PowerShell:'
                 Write-SetupLine "  powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $(Format-SetupPath -Path (Join-Path -Path $folder -ChildPath 'app\Start-HaltLaunchApp.ps1'))"
                 Write-SetupLine 'To get the icons, run this setup again and answer yes to "Add HaltLaunch to your Desktop and Start menu?".'
             }

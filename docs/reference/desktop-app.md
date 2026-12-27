@@ -33,7 +33,13 @@ for everything at once. The guided setup
 ### Open it
 
 - Double-click **HaltLaunch** on the Desktop, or press Start and type HaltLaunch.
-- Or, without installing: `.\app\Start-HaltLaunchApp.ps1` in the project folder.
+- Or, without the icons: double-click `Open HaltLaunch.cmd` in the HaltLaunch folder. It starts the
+  app with local scripts allowed for that window only, and installs and changes nothing. A small
+  black window stays open beside the app, so that a refusal can be read; it closes when you close
+  HaltLaunch. In a folder you have just extracted from the ZIP, double-click
+  `Start HaltLaunch.cmd` once first: until then Windows still marks the files as downloaded and
+  refuses to run them.
+- Or in PowerShell: `.\app\Start-HaltLaunchApp.ps1` in the project folder.
 
 ### The screens
 

@@ -23,6 +23,7 @@ BeforeAll {
         Set-Content -LiteralPath (Join-Path $root 'docs\glossary.md') -Value 'words'
         Set-Content -LiteralPath (Join-Path $root 'README.md') -Value 'readme'
         Set-Content -LiteralPath (Join-Path $root 'Start HaltLaunch.cmd') -Value '@echo off'
+        Set-Content -LiteralPath (Join-Path $root 'Open HaltLaunch.cmd') -Value '@echo off'
         foreach ($name in 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md') { Set-Content -LiteralPath (Join-Path $root $name) -Value 'text' }
         if ($Mark) {
             foreach ($file in Get-ChildItem -LiteralPath $root -Recurse -File) { Set-Content -LiteralPath $file.FullName -Stream 'Zone.Identifier' -Value "[ZoneTransfer]`r`nZoneId=3" }
@@ -234,7 +235,7 @@ Describe 'setup\Install-HaltLaunchApp.ps1' {
         Set-Content -LiteralPath $stranger -Stream 'Zone.Identifier' -Value "[ZoneTransfer]`r`nZoneId=3"
 
         $null = & $script:Installer -SourceRoot $source @place -Confirm:$false
-        $copies = @('HaltLaunch\HaltLaunch.psd1', 'app\Start-HaltLaunchApp.ps1', 'setup\Install-HaltLaunchApp.ps1', 'docs\addons\one.md', 'docs\reference\two.md', 'docs\glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'Start HaltLaunch.cmd')
+        $copies = @('HaltLaunch\HaltLaunch.psd1', 'app\Start-HaltLaunchApp.ps1', 'setup\Install-HaltLaunchApp.ps1', 'docs\addons\one.md', 'docs\reference\two.md', 'docs\glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'Start HaltLaunch.cmd', 'Open HaltLaunch.cmd')
         foreach ($relative in $copies) {
             Test-Path -LiteralPath (Join-Path $place.InstallRoot $relative) -PathType Leaf | Should -BeTrue -Because "$relative should be copied"
             Test-Marked (Join-Path $place.InstallRoot $relative) | Should -BeFalse -Because "the copy of $relative should be unmarked"
@@ -251,7 +252,7 @@ Describe 'setup\Install-HaltLaunchApp.ps1' {
         Set-Content -LiteralPath (Join-Path $place.InstallRoot 'mine.txt') -Value 'keep'
         Set-Content -LiteralPath (Join-Path $place.InstallRoot 'docs\my-notes.md') -Value 'keep'
         $null = & $script:Installer -SourceRoot $source @place -Uninstall -Confirm:$false
-        foreach ($gone in 'HaltLaunch', 'app', 'setup', 'docs\addons', 'docs\reference', 'docs\glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'Start HaltLaunch.cmd') {
+        foreach ($gone in 'HaltLaunch', 'app', 'setup', 'docs\addons', 'docs\reference', 'docs\glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'Start HaltLaunch.cmd', 'Open HaltLaunch.cmd') {
             Test-Path -LiteralPath (Join-Path $place.InstallRoot $gone) | Should -BeFalse -Because "$gone should be removed"
         }
         Test-Path -LiteralPath (Join-Path $place.InstallRoot 'mine.txt') | Should -BeTrue

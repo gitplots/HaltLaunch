@@ -13,7 +13,7 @@
       - Copy: this folder is not a git checkout (for example the extracted ZIP, or the
         HaltLaunch ISO in a VM). The folders HaltLaunch\, app\ and setup\, the documentation
         (docs\addons, docs\reference, docs\glossary.md), README.md, the licence files (LICENSE,
-        NOTICE, THIRD-PARTY-NOTICES.md) and Start HaltLaunch.cmd are
+        NOTICE, THIRD-PARTY-NOTICES.md), Start HaltLaunch.cmd and Open HaltLaunch.cmd are
         copied to %LOCALAPPDATA%\Programs\HaltLaunch and the shortcuts point there. The
         "downloaded from the internet" mark is taken off the copies only, never off the
         folder you copied from.
@@ -298,7 +298,7 @@ if (-not $StartMenuPath) { $StartMenuPath = [Environment]::GetFolderPath('Progra
 $InstallRoot = [System.IO.Path]::GetFullPath($InstallRoot).TrimEnd('\')
 # What copy mode puts in the install folder (and what uninstall takes out again): these, nothing else.
 $folders = @('HaltLaunch', 'app', 'setup', 'docs\addons', 'docs\reference')
-$files = @('docs\glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'Start HaltLaunch.cmd')
+$files = @('docs\glossary.md', 'README.md', 'LICENSE', 'NOTICE', 'THIRD-PARTY-NOTICES.md', 'Start HaltLaunch.cmd', 'Open HaltLaunch.cmd')
 $commandsLink = Join-Path -Path $StartMenuPath -ChildPath 'HaltLaunch commands.lnk'
 $links = @(
     (Join-Path -Path $DesktopPath -ChildPath 'HaltLaunch.lnk')

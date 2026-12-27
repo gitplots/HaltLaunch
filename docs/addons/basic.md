@@ -66,6 +66,7 @@ Here is everything `Start HaltLaunch.cmd` does. You can open it in Notepad first
 @echo off
 set "HALTLAUNCH_ROOT=%~dp0"
 if not exist "%~dp0HaltLaunch\HaltLaunch.psd1" goto missing
+set "PSModulePath="
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -Command "foreach ($f in 'HaltLaunch','app','setup','docs') { $p = Join-Path $env:HALTLAUNCH_ROOT $f; if (Test-Path -LiteralPath $p) { Get-ChildItem -LiteralPath $p -Recurse -File | Unblock-File -ErrorAction SilentlyContinue } }"
 "%SystemRoot%\System32\WindowsPowerShell\v1.0\powershell.exe" -NoProfile -ExecutionPolicy RemoteSigned -File "%~dp0setup\Start-HaltLaunchSetup.ps1"
 if errorlevel 1 goto failed
@@ -88,12 +89,16 @@ What each line does, and what it gives up:
 |---|---|---|
 | `set "HALTLAUNCH_ROOT=%~dp0"` | Remembers the folder the file is in. | Nothing. |
 | `if not exist ... goto missing` | Stops with the "Extract the ZIP first" message if HaltLaunch's files are not next to it. | Nothing. |
+| `set "PSModulePath="` | Clears the list of module folders for this one window, so Windows PowerShell builds its own list afresh. Without it, a start from a PowerShell 7 window hands down PowerShell 7's folders and Windows PowerShell cannot find its own commands. | In that window only, module folders you added to the list yourself are not used. HaltLaunch does not need them. Nothing on the PC is changed. |
 | The first `powershell.exe` line | Takes the "downloaded from the internet" mark off every file in the `HaltLaunch`, `app`, `setup` and `docs` folders next to the file, and nothing else. Windows puts that mark on files from a ZIP, and refuses to run marked PowerShell scripts. | Those files lose the mark, so Windows no longer treats them as downloaded. Problems removing a mark are not shown. |
 | The second `powershell.exe` line | Starts the guided setup for this one window with `-ExecutionPolicy RemoteSigned`. | In that window, a script file that is not marked as downloaded can run even if it is not signed. Your PC's own setting is not changed. |
 | `:failed` | Says it could not start, which can happen when an organisation's rules forbid scripts. | Nothing. |
 
 It installs nothing by itself. A script file that is still marked as downloaded is still refused.
 You can also read the guided setup before running it: `setup\Start-HaltLaunchSetup.ps1`.
+
+`Open HaltLaunch.cmd`, next to it, opens the app and nothing else; see
+[the desktop app](../reference/desktop-app.md#open-it).
 
 If you ever run the guided setup again, it only offers what is missing. Run
 `setup\Start-HaltLaunchSetup.ps1 -Status` to only list what is found and what is not.
