@@ -1,6 +1,6 @@
 @{
     RootModule        = 'HaltLaunch.psm1'
-    ModuleVersion     = '0.4.0'
+    ModuleVersion     = '0.4.1'
     GUID              = '6a4f6f0e-6c0e-4c55-9a55-2f1f0c7b8f21'
     Author            = 'HaltLaunch'
     Description       = 'Vet repos, models, installers and packages before they run; audit and check the PC afterwards.'

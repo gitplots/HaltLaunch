@@ -2,7 +2,9 @@
 
 What changed in each release of HaltLaunch, newest first.
 
-## Not released yet
+## 0.4.1 (2026-12-27)
+
+Fixes to the guided setup on Windows.
 
 - **Guided setup, administrator steps (Windows).** The line to paste into the administrator window
   has no quotes when the folder needs none, so a last character missed while selecting it cannot
