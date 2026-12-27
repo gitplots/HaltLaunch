@@ -2,6 +2,14 @@
 
 What changed in each release of HaltLaunch, newest first.
 
+## Not released yet
+
+- **Fixed: installing over a copy while HaltLaunch was open left a broken copy (Windows).**
+  `setup\Install-HaltLaunchApp.ps1` removed part of the installed folder and then stopped at the
+  first file the open app held. It now tries every file first: if one is open in another program
+  it names the file, says to close HaltLaunch, changes nothing and stops. Removing the app
+  (`-Uninstall`) does the same, before the shortcuts and the Installed apps entry go.
+
 ## 0.4.2 (2026-12-27)
 
 A file that opens the app on Windows, and a fix for starting from a PowerShell 7 window.

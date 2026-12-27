@@ -306,6 +306,22 @@ $links = @(
     $commandsLink
 )
 
+# A file that another program holds open cannot be removed, and a removal that stops halfway
+# leaves a broken copy. So before anything is removed, every file that would go is tried: the
+# first one that is open is returned (nothing is returned when none is).
+$findOpenFile = {
+    param([string[]]$Paths)
+    foreach ($path in $Paths) {
+        if (-not (Test-Path -LiteralPath $path)) { continue }
+        foreach ($item in @(Get-ChildItem -LiteralPath $path -Recurse -File -Force)) {
+            try { ([System.IO.File]::Open($item.FullName, 'Open', 'Read', 'None')).Dispose() }
+            catch [System.IO.IOException] { return $item.FullName }
+            catch [System.UnauthorizedAccessException] { continue }
+        }
+    }
+}
+$openMessage = '{0} is open in another program, most likely HaltLaunch itself. Close HaltLaunch (every HaltLaunch window) and run this again. Nothing was changed.'
+
 # What was installed last time, if anything.
 $recorded = $null
 if (Test-Path -LiteralPath $RegistryPath) { $recorded = Get-ItemProperty -LiteralPath $RegistryPath -ErrorAction SilentlyContinue }
@@ -338,6 +354,8 @@ if ($Uninstall) {
         Write-Output 'Nothing was changed.'
         return
     }
+    $open = & $findOpenFile @($copied + $copiedFiles)
+    if ($open) { throw ($openMessage -f $open) }
     foreach ($link in $presentLinks) { Remove-Item -LiteralPath $link -Force }
     if ($hasKey) { Remove-Item -LiteralPath $RegistryPath -Recurse -Force }
     foreach ($folder in $copied) { Remove-Item -LiteralPath $folder -Recurse -Force }
@@ -409,6 +427,9 @@ if (-not $PSCmdlet.ShouldProcess('the items listed above', 'Install the HaltLaun
 }
 
 if ($copy) {
+    # The copy that is there is replaced: stop here if one of its files cannot be removed.
+    $open = & $findOpenFile @(@($folders + $files) | ForEach-Object { Join-Path -Path $InstallRoot -ChildPath $_ })
+    if ($open) { throw ($openMessage -f $open) }
     $null = New-Item -ItemType Directory -Path $InstallRoot -Force
     # Everything that was copied, so the marks below reach the copies and nothing else.
     $copies = New-Object System.Collections.Generic.List[string]

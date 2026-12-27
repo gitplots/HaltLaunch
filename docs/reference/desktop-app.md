@@ -25,7 +25,10 @@ The first line only shows what would be written. The second lists it again and a
 git checkout (the project folder has a `.git` folder) it writes a Desktop shortcut, a Start
 menu shortcut and a per-user "Installed apps" entry; nothing is copied and nothing runs at
 sign-in. From the extracted ZIP or the ISO (no git) it first copies the program folders, the
-documentation and `README.md` to `%LOCALAPPDATA%\Programs\HaltLaunch`. To remove it:
+documentation and `README.md` to `%LOCALAPPDATA%\Programs\HaltLaunch`. Run from a newer ZIP, it
+replaces the copy that is there: close HaltLaunch first. If a file of that copy is still open in
+another program, the script names the file, changes nothing and stops, so that a copy is never
+left half replaced. Removing the app stops in the same way. To remove it:
 `.\setup\Install-HaltLaunchApp.ps1 -Uninstall`, or see [Uninstalling HaltLaunch](uninstall.md)
 for everything at once. The guided setup
 (`Start HaltLaunch.cmd`) offers the same install; see [the Basic add-on](../addons/basic.md).

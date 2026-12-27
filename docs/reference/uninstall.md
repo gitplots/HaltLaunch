@@ -24,7 +24,7 @@ or `yes` is a yes. Enter, anything else, or closing the window is No.
 
 | Part | What it is | What happens on a yes |
 |---|---|---|
-| a | The app: the three shortcuts and the entry under Installed apps. When the app was copied from the ZIP, also the copied folder in `%LOCALAPPDATA%\Programs\HaltLaunch` | It runs `Install-HaltLaunchApp.ps1 -Uninstall`. This is done last, because the copied folder holds the scripts |
+| a | The app: the three shortcuts and the entry under Installed apps. When the app was copied from the ZIP, also the copied folder in `%LOCALAPPDATA%\Programs\HaltLaunch` | It runs `Install-HaltLaunchApp.ps1 -Uninstall`. This is done last, because the copied folder holds the scripts. Close HaltLaunch first: if a file in the copied folder is still open in another program, that script names the file, removes nothing and stops, and you run the uninstaller again |
 | b | The scheduled tasks and `C:\ProgramData\HaltLaunch` | Nothing is run. This needs an administrator window, so the exact command is printed for you |
 | c | Stored secrets. It lists which ones exist, by name only. Default: keep | It runs `Set-HaltLaunchSecrets.ps1 -Remove`, which asks about each secret again |
 | d | Saved settings and data in `%LOCALAPPDATA%\HaltLaunch`. Default: keep | That folder is emptied. Secrets you chose to keep stay |

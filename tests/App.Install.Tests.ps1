@@ -267,6 +267,48 @@ Describe 'setup\Install-HaltLaunchApp.ps1' {
         $null = & $script:Installer -SourceRoot $source @place -Uninstall -Confirm:$false
         @(Get-ChildItem -LiteralPath $place.StartMenuPath -Force).Count | Should -Be 0
     }
+
+    It 'installing over a copy that is open stops before it removes anything, and says to close HaltLaunch' -Skip:$script:Elevated {
+        $source = Get-TestSource -Name 'src-open'
+        $place = Get-TestPlace -Name 'open'
+        $null = & $script:Installer -SourceRoot $source @place -Confirm:$false
+        $before = @(Get-ChildItem -LiteralPath $place.InstallRoot -Recurse -File -Force | ForEach-Object { $_.FullName } | Sort-Object)
+        # The open app holds its icon file, as a window does.
+        $icon = Join-Path $place.InstallRoot 'app\Assets\haltlaunch.ico'
+        $held = [System.IO.File]::Open($icon, 'Open', 'Read', 'Read')
+        try {
+            { & $script:Installer -SourceRoot $source @place -Confirm:$false } | Should -Throw -ExpectedMessage '*haltlaunch.ico is open in another program*Close HaltLaunch*Nothing was changed*'
+        }
+        finally { $held.Dispose() }
+        @(Get-ChildItem -LiteralPath $place.InstallRoot -Recurse -File -Force | ForEach-Object { $_.FullName } | Sort-Object) | Should -Be $before
+        # Once it is closed the same line works.
+        $null = & $script:Installer -SourceRoot $source @place -Confirm:$false
+        Test-Path -LiteralPath $icon | Should -BeTrue
+    }
+
+    It 'uninstalling a copy that is open stops before it removes anything, shortcuts and key included' -Skip:$script:Elevated {
+        $source = Get-TestSource -Name 'src-open-un'
+        $place = Get-TestPlace -Name 'open-un'
+        $null = & $script:Installer -SourceRoot $source @place -Confirm:$false
+        $before = @(Get-ChildItem -LiteralPath $place.InstallRoot -Recurse -File -Force | ForEach-Object { $_.FullName } | Sort-Object)
+        $held = [System.IO.File]::Open((Join-Path $place.InstallRoot 'app\Assets\haltlaunch.ico'), 'Open', 'Read', 'Read')
+        try {
+            { & $script:Installer -SourceRoot $source @place -Uninstall -Confirm:$false } | Should -Throw -ExpectedMessage '*is open in another program*Close HaltLaunch*Nothing was changed*'
+        }
+        finally { $held.Dispose() }
+        @(Get-ChildItem -LiteralPath $place.InstallRoot -Recurse -File -Force | ForEach-Object { $_.FullName } | Sort-Object) | Should -Be $before
+        Test-Path -LiteralPath (Join-Path $place.DesktopPath 'HaltLaunch.lnk') | Should -BeTrue
+        Test-Path -LiteralPath $place.RegistryPath | Should -BeTrue
+    }
+
+    It 'with -WhatIf an open copy is no error: nothing would be removed' -Skip:$script:Elevated {
+        $source = Get-TestSource -Name 'src-open-wi'
+        $place = Get-TestPlace -Name 'open-wi'
+        $null = & $script:Installer -SourceRoot $source @place -Confirm:$false
+        $held = [System.IO.File]::Open((Join-Path $place.InstallRoot 'app\Assets\haltlaunch.ico'), 'Open', 'Read', 'Read')
+        try { $out = @(& $script:Installer -SourceRoot $source @place -WhatIf) -join "`n" } finally { $held.Dispose() }
+        $out | Should -Match 'Nothing was changed'
+    }
 }
 
 Describe 'The app icon' {
