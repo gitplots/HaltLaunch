@@ -2,7 +2,9 @@
 
 What changed in each release of HaltLaunch, newest first.
 
-## Not released yet
+## 0.4.2 (2026-12-27)
+
+A file that opens the app on Windows, and a fix for starting from a PowerShell 7 window.
 
 - **`Open HaltLaunch.cmd` (Windows).** A file in the HaltLaunch folder that opens the app when you
   double-click it, for when there is no Desktop or Start menu icon. It is in the ZIP, on the disc

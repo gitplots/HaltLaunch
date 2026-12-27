@@ -1,6 +1,6 @@
 @{
     RootModule        = 'HaltLaunchApp.psm1'
-    ModuleVersion     = '0.4.1'
+    ModuleVersion     = '0.4.2'
     GUID              = 'b0a0a4a7-0d0e-4a5e-9a37-5b0e3f5c1d42'
     Author            = 'HaltLaunch'
     Description       = 'Desktop app for HaltLaunch: runs the HaltLaunch commands from screens and buttons.'
