@@ -271,13 +271,17 @@ function Test-SetupAppInstalled {
     <#
     .SYNOPSIS
         Is the app installed for this account (the Installed apps entry that Install-HaltLaunchApp.ps1 writes)?
+        On Windows the entry alone is not enough: an entry left behind by an earlier install, whose
+        folder no longer holds the app, counts as not installed, so the setup offers the shortcuts again.
     #>
     [CmdletBinding()]
     [OutputType([bool])]
     param()
 
-    if (-not (Test-SetupWindows)) { return ($null -ne (Get-SetupInstallInfo)) }
-    Test-Path -LiteralPath 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Uninstall\HaltLaunch'
+    $info = Get-SetupInstallInfo
+    if (-not (Test-SetupWindows)) { return ($null -ne $info) }
+    if ($null -eq $info -or -not [string]$info.Root) { return $false }
+    Test-Path -LiteralPath (Join-Path -Path ([string]$info.Root) -ChildPath 'app\Start-HaltLaunchApp.ps1') -PathType Leaf
 }
 
 function Get-SetupInstallInfo {
@@ -472,6 +476,22 @@ function Open-SetupLink {
     Invoke-Item -LiteralPath $Path
 }
 
+function Format-SetupPath {
+    <#
+    .SYNOPSIS
+        A path as it is written in a line to paste: bare when it needs no quotes, otherwise in single
+        quotes with an apostrophe doubled.
+    #>
+    [CmdletBinding()]
+    [OutputType([string])]
+    param(
+        [Parameter(Mandatory = $true)] [string]$Path
+    )
+
+    if ($Path -match '^[A-Za-z0-9_.:\\-]+$') { return $Path }
+    "'" + $Path.Replace("'", "''") + "'"
+}
+
 # ---- The screens ---------------------------------------------------------------------------
 
 function Show-SetupList {
@@ -517,6 +537,22 @@ function Get-SetupWay {
     if ($null -ne $Addon.PSObject.Properties['ways']) { @($Addon.ways | Where-Object { $null -ne $_ }) }
 }
 
+function Copy-SetupLine {
+    <#
+    .SYNOPSIS
+        Puts one line on the clipboard, so the person can paste it instead of selecting it by hand.
+        $true when that worked. It never stops the setup: a PC without a clipboard gives $false.
+    #>
+    [CmdletBinding()]
+    [OutputType([bool])]
+    param(
+        [Parameter(Mandatory = $true)] [string]$Text
+    )
+
+    try { Set-Clipboard -Value $Text -ErrorAction Stop; return $true }
+    catch { return $false }
+}
+
 function Show-AdminStep {
     param(
         [string]$Command
@@ -537,8 +573,13 @@ function Show-AdminStep {
         Write-SetupLine '  The script lists what it will do and asks before it changes anything.'
         return
     }
-    $line = "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File '$path'"
+    # A long line wraps in the window, and the last character is easily missed when it is selected
+    # by hand. So a path that needs no quotes is printed without them: then a missed character
+    # cannot leave an open quote behind. Any other path keeps its quotes.
+    $shown = Format-SetupPath -Path (Join-Path -Path $script:SetupRoot -ChildPath $parsed.Script)
+    $line = "powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $shown"
     if ($rest) { $line += " $rest" }
+    $copied = (-not $script:DryRun) -and (Copy-SetupLine -Text $line)
     Write-SetupLine ''
     Write-SetupLine 'This step needs an administrator window. HaltLaunch does not open one for you.'
     Write-SetupLine '  1. Click Start, type PowerShell, right-click Windows PowerShell, choose Run as administrator.'
@@ -546,6 +587,10 @@ function Show-AdminStep {
     Write-SetupLine ''
     Write-SetupLine "     $line"
     Write-SetupLine ''
+    if ($copied) {
+        Write-SetupLine '  The line is also on the clipboard (it replaced what was there): in the administrator'
+        Write-SetupLine '  window press Ctrl+V, or right-click, and then Enter.'
+    }
     Write-SetupLine '  The script lists what it will do and asks before it changes anything.'
     Write-SetupLine '  Close the administrator window when it is finished.'
 }
@@ -940,8 +985,14 @@ function Invoke-HaltLaunchSetup {
             $link = Get-SetupAppLink
             if ($link) { Open-SetupLink -Path $link }
             else {
-                Write-SetupLine 'There is no HaltLaunch shortcut yet. To open the app, run this line:'
-                Write-SetupLine "  powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File '$((Join-Path -Path $script:SetupRoot -ChildPath 'app\Start-HaltLaunchApp.ps1').Replace("'", "''"))'"
+                # No icon to open. Say so, show where HaltLaunch is and how to open it. Nothing is
+                # started from here: this setup never starts a program by itself.
+                $folder = ([string]$script:SetupRoot).TrimEnd('\')
+                Write-SetupLine 'There is no HaltLaunch icon on your Desktop or in the Start menu, so there is nothing to click yet.'
+                Write-SetupLine "HaltLaunch is in this folder: $folder"
+                Write-SetupLine 'So it was not opened. To open the app, run this line in PowerShell:'
+                Write-SetupLine "  powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $(Format-SetupPath -Path (Join-Path -Path $folder -ChildPath 'app\Start-HaltLaunchApp.ps1'))"
+                Write-SetupLine 'To get the icons, run this setup again and answer yes to "Add HaltLaunch to your Desktop and Start menu?".'
             }
         }
     }

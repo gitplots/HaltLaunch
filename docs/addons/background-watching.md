@@ -56,8 +56,10 @@ you.
 1. Press the Windows key, type PowerShell, right-click Windows PowerShell and choose Run as
    administrator. Confirm the Windows prompt.
 2. Paste this line, with `<folder>` replaced by the folder you extracted HaltLaunch into, and press
-   Enter. The guided setup prints this line with your real folder. The app's Set up screen shows the
-   step with a Copy button.
+   Enter. The guided setup prints this line with your real folder and also puts it on the clipboard
+   (replacing what was there), so you can press Ctrl+V in the administrator window instead of
+   selecting it by hand. It leaves the quotes out when your folder needs none. The app's Set up
+   screen shows the step with a Copy button.
 
 ```
 powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File '<folder>\setup\Register-HaltLaunchTasks.ps1'

@@ -17,6 +17,9 @@ BeforeAll {
     Mock Get-SetupUpdateLine { '' }
     # These tests describe the setup on Windows. Linux and macOS are in GuidedSetup.Unix.Tests.ps1.
     Mock Test-SetupWindows { $true }
+    # The clipboard of the PC that runs the tests is never touched. The real function is kept for its own tests.
+    $script:RealCopySetupLine = (Get-Command Copy-SetupLine).ScriptBlock
+    Mock Copy-SetupLine { $true }
 
     function Get-FakeAddonState {
         param([hashtable]$State = @{}, [string[]]$NeedsMissing = @(), [hashtable]$Missing = @{})
@@ -31,6 +34,90 @@ BeforeAll {
                 NeedsMissing = ($NeedsMissing -contains $addon.id)
             }
         }
+    }
+}
+
+# Windows paths are joined here, so these run on Windows only.
+Describe 'the administrator line of the guided setup (Windows)' -Skip:([System.IO.Path]::DirectorySeparatorChar -ne '\') {
+    AfterEach { $script:SetupRoot = $script:ProjectRoot; $script:DryRun = $false }
+
+    It 'has no quotes when the folder needs none, so a lost last character cannot break it' {
+        $script:SetupRoot = 'C:\Apps_2\some-one\Halt.Launch'
+        $out = @(Show-AdminStep -Command '.\setup\Register-HaltLaunchTasks.ps1')
+        $out | Should -Contain '     powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File C:\Apps_2\some-one\Halt.Launch\setup\Register-HaltLaunchTasks.ps1'
+    }
+    It 'keeps the arguments after a path without quotes' {
+        $script:SetupRoot = 'C:\Tools\HaltLaunch'
+        $out = @(Show-AdminStep -Command '.\setup\Enable-Isolation.ps1 -Remove -HyperVOnly')
+        $out | Should -Contain '     powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File C:\Tools\HaltLaunch\setup\Enable-Isolation.ps1 -Remove -HyperVOnly'
+    }
+    It 'keeps the quotes for a folder with <Why>' -ForEach @(
+        @{ Why = 'a space'; Folder = 'C:\My Apps\HaltLaunch'; Shown = "'C:\My Apps\HaltLaunch\setup\Register-HaltLaunchTasks.ps1'" }
+        @{ Why = 'an apostrophe'; Folder = "C:\Apps\O'Neil\HaltLaunch"; Shown = "'C:\Apps\O''Neil\HaltLaunch\setup\Register-HaltLaunchTasks.ps1'" }
+        @{ Why = 'a bracket'; Folder = 'C:\Apps (x86)\HaltLaunch'; Shown = "'C:\Apps (x86)\HaltLaunch\setup\Register-HaltLaunchTasks.ps1'" }
+        @{ Why = 'an ampersand'; Folder = 'C:\A&B\HaltLaunch'; Shown = "'C:\A&B\HaltLaunch\setup\Register-HaltLaunchTasks.ps1'" }
+        @{ Why = 'a dollar sign'; Folder = 'C:\$data\HaltLaunch'; Shown = "'C:\`$data\HaltLaunch\setup\Register-HaltLaunchTasks.ps1'" }
+    ) {
+        $script:SetupRoot = $Folder
+        $out = @(Show-AdminStep -Command '.\setup\Register-HaltLaunchTasks.ps1')
+        $out | Should -Contain "     powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $Shown"
+    }
+    It 'puts exactly the printed line on the clipboard and says so' {
+        $script:SetupRoot = 'C:\Tools\HaltLaunch'
+        $out = @(Show-AdminStep -Command '.\setup\Register-HaltLaunchTasks.ps1')
+        Should -Invoke Copy-SetupLine -Times 1 -Exactly -ParameterFilter { $Text -ceq 'powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File C:\Tools\HaltLaunch\setup\Register-HaltLaunchTasks.ps1' }
+        ($out -join "`n") | Should -Match '(?i)also on the clipboard'
+        ($out -join "`n") | Should -Match 'Ctrl\+V'
+    }
+    It 'says nothing about the clipboard when the line could not be put there' {
+        Mock Copy-SetupLine { $false }
+        $script:SetupRoot = 'C:\Tools\HaltLaunch'
+        $out = @(Show-AdminStep -Command '.\setup\Register-HaltLaunchTasks.ps1') -join "`n"
+        $out | Should -Not -Match '(?i)clipboard'
+        $out | Should -Match 'RemoteSigned -File C:\\Tools\\HaltLaunch'
+    }
+    It 'leaves the clipboard alone in a dry run' {
+        $script:DryRun = $true
+        $script:SetupRoot = 'C:\Tools\HaltLaunch'
+        $out = @(Show-AdminStep -Command '.\setup\Register-HaltLaunchTasks.ps1') -join "`n"
+        Should -Invoke Copy-SetupLine -Times 0 -Exactly
+        $out | Should -Not -Match '(?i)clipboard'
+    }
+}
+
+Describe 'Test-SetupAppInstalled (Windows)' {
+    It 'is false when the Installed apps entry points at a folder that no longer holds the app' {
+        $gone = Join-Path $TestDrive 'old-install'
+        $null = New-Item -ItemType Directory -Path $gone -Force
+        Mock Get-SetupInstallInfo { [pscustomobject]@{ Root = (Join-Path $TestDrive 'old-install'); Mode = 'InPlace' } }
+        Test-SetupAppInstalled | Should -BeFalse
+    }
+    It 'is false when the entry names a folder that does not exist' {
+        Mock Get-SetupInstallInfo { [pscustomobject]@{ Root = (Join-Path $TestDrive 'never-there'); Mode = 'Copy' } }
+        Test-SetupAppInstalled | Should -BeFalse
+    }
+    It 'is true when the folder of the entry holds the app' {
+        $there = Join-Path $TestDrive 'good-install'
+        $null = New-Item -ItemType Directory -Path (Join-Path $there 'app') -Force
+        Set-Content -LiteralPath (Join-Path $there 'app\Start-HaltLaunchApp.ps1') -Value '# stand-in'
+        Mock Get-SetupInstallInfo { [pscustomobject]@{ Root = (Join-Path $TestDrive 'good-install'); Mode = 'Copy' } }
+        Test-SetupAppInstalled | Should -BeTrue
+    }
+    It 'is false when there is no entry' {
+        Mock Get-SetupInstallInfo { $null }
+        Test-SetupAppInstalled | Should -BeFalse
+    }
+}
+
+Describe 'Copy-SetupLine' {
+    It 'answers false and does not throw when the clipboard cannot be written' {
+        Mock Set-Clipboard { throw 'no clipboard here' }
+        & $script:RealCopySetupLine -Text 'a line' | Should -BeFalse
+    }
+    It 'answers true when the line was handed to the clipboard, as it is' {
+        Mock Set-Clipboard { }
+        & $script:RealCopySetupLine -Text 'a line' | Should -BeTrue
+        Should -Invoke Set-Clipboard -Times 1 -Exactly -ParameterFilter { $Value -ceq 'a line' }
     }
 }
 
@@ -247,6 +334,21 @@ Describe 'the guided setup' {
             Should -Invoke Open-SetupLink -Times 0 -Exactly
             $out | Should -Match 'Start-HaltLaunchApp\.ps1'
         }
+
+        It 'with no icon: says there is nothing to click, shows the folder, the line to open the app and how to get the icons' {
+            $script:LinkExists = $false
+            $script:Answers.Enqueue('')
+            $script:Answers.Enqueue('n')
+            $script:Answers.Enqueue('y')
+            $out = @(Invoke-HaltLaunchSetup) -join "`n"
+            Should -Invoke Open-SetupLink -Times 0 -Exactly
+            $script:Calls.ToArray() | Should -Be @()
+            $out | Should -Match '(?i)no HaltLaunch icon on your Desktop or in the Start menu'
+            $out | Should -Match ([regex]::Escape("HaltLaunch is in this folder: $script:Root"))
+            $out | Should -Match '(?i)it was not opened'
+            $out | Should -Match ([regex]::Escape((Join-Path $script:Root 'app\Start-HaltLaunchApp.ps1')))
+            $out | Should -Match 'Add HaltLaunch to your Desktop and Start menu'
+        }
     }
 
     Context 'the app itself' {
@@ -448,7 +550,9 @@ Describe 'the guided setup' {
             $out | Should -Match 'Nothing was set up for Background watching'
             $out | Should -Match '(?i)Start, type PowerShell, right-click'
             $out | Should -Match '(?i)Run as administrator'
-            $out | Should -Match ([regex]::Escape("powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File '$(Join-Path $script:Root 'setup\Register-HaltLaunchTasks.ps1')'"))
+            $full = Join-Path $script:Root 'setup\Register-HaltLaunchTasks.ps1'
+            $shown = if ($full -match '^[A-Za-z0-9_.:\\-]+$') { $full } else { "'" + $full.Replace("'", "''") + "'" }
+            $out | Should -Match ([regex]::Escape("powershell.exe -NoProfile -ExecutionPolicy RemoteSigned -File $shown") + '(\r?\n|$)')
             @($script:Asked | Where-Object { $_ -match '(?i)Enter' }).Count | Should -Be 1
             Should -Invoke Get-SetupState -Times 2
             $out | Should -Match '(?i)not complete yet|still not set up|needs attention'
@@ -474,8 +578,8 @@ Describe 'the guided setup' {
             $script:States = @(Get-FakeAddonState -State @{ 'virtual-machines' = 'NotSetUp' })
             $script:Answers.Enqueue('y')
             $out = @(Invoke-HaltLaunchSetup -Addon 'virtual-machines') -join "`n"
-            $out | Should -Match "Enable-Isolation\.ps1' -HyperVOnly"
-            $out | Should -Match "Enable-VMAccess\.ps1'"
+            $out | Should -Match "Enable-Isolation\.ps1'? -HyperVOnly"
+            $out | Should -Match "Enable-VMAccess\.ps1'?(\r?\n|$)"
             @($script:Calls | Where-Object { $_ -like 'script *' }).Count | Should -Be 0
             $out | Should -Match '(?i)restart'
         }
@@ -512,7 +616,7 @@ Describe 'the guided setup' {
             $script:Answers.Enqueue('y')
             $script:Answers.Enqueue('')
             $out = @(Invoke-HaltLaunchSetup -Remove 'safe-box') -join "`n"
-            $out | Should -Match "Enable-Isolation\.ps1' -Remove"
+            $out | Should -Match "Enable-Isolation\.ps1'? -Remove"
             @($script:Calls | Where-Object { $_ -like 'script *' }).Count | Should -Be 0
         }
 

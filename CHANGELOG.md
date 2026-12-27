@@ -2,6 +2,19 @@
 
 What changed in each release of HaltLaunch, newest first.
 
+## Not released yet
+
+- **Guided setup, administrator steps (Windows).** The line to paste into the administrator window
+  has no quotes when the folder needs none, so a last character missed while selecting it cannot
+  leave the window waiting at `>>`. The setup also puts the line on the clipboard, replacing what
+  was there, and says so.
+- **Fixed: the setup skipped the Desktop and Start menu step, and then could not open the app.**
+  This happened when Windows still listed an earlier HaltLaunch install whose folder was gone. Such
+  a leftover entry now counts as not installed.
+- **Guided setup, "Open HaltLaunch now?" with no icon (Windows).** It now says that there is no
+  icon on the Desktop or in the Start menu, shows the folder HaltLaunch is in, gives the line that
+  opens the app and says how to get the icons.
+
 ## 0.4.0 (2026-12-20)
 
 First public release. HaltLaunch is now under the Functional Source License (FSL-1.1-ALv2).
