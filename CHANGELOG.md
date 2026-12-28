@@ -10,6 +10,11 @@ What changed in each release of HaltLaunch, newest first.
   it names the file, says to close HaltLaunch, changes nothing and stops. Removing the app
   (`-Uninstall`) does the same, before the shortcuts and the Installed apps entry go.
 
+- **Checks on GitHub: the macOS jobs ask for an Intel machine.** GitHub stopped handing the
+  Apple-silicon machine to the macOS jobs on 27 December 2026. The Intel machine is not always
+  free either. `docs/reference/supported-systems.md` now says exactly what has run on macOS and
+  when.
+
 ## 0.4.2 (2026-12-27)
 
 A file that opens the app on Windows, and a fix for starting from a PowerShell 7 window.
