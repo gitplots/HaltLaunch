@@ -35,7 +35,7 @@ jobs:
             shell: pwsh
             program: pwsh
           - name: macOS, PowerShell 7
-            os: macos-15
+            os: macos-15-intel
             shell: pwsh
             program: pwsh
     defaults:
@@ -65,7 +65,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, macos-15]
+        os: [ubuntu-24.04, macos-15-intel]
     steps:
       - name: Get the code
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1

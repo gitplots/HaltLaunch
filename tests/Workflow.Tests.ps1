@@ -33,7 +33,7 @@ Describe 'The checks GitHub runs' {
     }
     It 'names each system''s image by its version, not "latest"' {
         $script:Code | Should -Not -Match '-latest\b'
-        foreach ($image in 'windows-2025', 'ubuntu-24.04', 'macos-15') { $script:Code | Should -Match ([regex]::Escape($image)) }
+        foreach ($image in 'windows-2025', 'ubuntu-24.04', 'macos-15-intel') { $script:Code | Should -Match ([regex]::Escape($image)) }
     }
     It 'installs the test tools at the versions the checks expect' {
         $script:Code | Should -Match 'Install-Module Pester -RequiredVersion 5\.9\.2 '
@@ -46,7 +46,7 @@ Describe 'The checks GitHub runs' {
         $build | Should -BeGreaterThan 0
         $check | Should -BeGreaterThan $build
         $start | Should -BeGreaterThan $check
-        $script:Code | Should -Match 'os: \[ubuntu-24\.04, macos-15\]'
+        $script:Code | Should -Match 'os: \[ubuntu-24\.04, macos-15-intel\]'
         $script:Code | Should -Match '(?m)^\s+lockdown-audit$'
     }
     It 'downloads and runs nothing from the internet, and publishes nothing' {
