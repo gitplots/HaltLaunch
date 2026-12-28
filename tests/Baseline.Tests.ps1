@@ -805,8 +805,12 @@ Describe 'Invoke-HLPostRunCheck (post-run-check)' {
 
     It 'uses the start time you give' {
         $null = Add-TestBaseline
+        # However long the check itself takes, the start time is two hours before some moment during the call.
+        $before = (Get-Date).AddHours(-2).AddSeconds(-1)
         $r = Invoke-HLPostRunCheck '2h' -PassThru
-        [math]::Abs(($r.Since - (Get-Date).AddHours(-2)).TotalSeconds) | Should -BeLessThan 10
+        $after = (Get-Date).AddHours(-2).AddSeconds(1)
+        $r.Since | Should -BeGreaterThan $before
+        $r.Since | Should -BeLessThan $after
     }
 
     It 'refuses a start time in the future and a baseline file that is not there' {
